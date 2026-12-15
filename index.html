@@ -1274,8 +1274,8 @@ $('#strip').addEventListener('pointermove',e=>{const sv=e.target.closest('svg.ca
 $('#strip').addEventListener('pointerleave',()=>$$('#strip .xh').forEach(x=>x.innerHTML=''));
 
 /* ---------- navigation: open > c1 > 1.1 > 1.14 > c6 > 6.16 > c7 > c8; back follows the visited trail ---------- */
-const NEXT={'open':['Begin chapter one','c1'],'c1':['Step 1, three guesses','1.1'],'1.1':['Next in this draft: step 14','1.14'],'1.14':['Next in this draft: chapter six','c6'],'c6':['Step 16, the three futures','6.16'],'6.16':['Next in this draft: chapter seven','c7'],'c7':['Chapter eight','c8'],'c8':['End of this draft',null],
-  'c2':['Chapter three','c3'],'c3':['Chapter four','c4'],'c4':['Chapter five','c5'],'c5':['Chapter six','c6']};
+const NEXT={'open':['Begin chapter one','c1'],'c1':['Step 1, three guesses','1.1'],'1.1':['Next in this draft: step 14','1.14'],'1.14':['Chapter two','c2'],'c6':['Step 16, the three futures','6.16'],'6.16':['Next in this draft: chapter seven','c7'],'c7':['Chapter eight','c8'],'c8':['The report on this draft','report'],
+  'c2':['Chapter three','c3'],'c3':['Chapter four','c4'],'c4':['Chapter five','c5'],'c5':['Chapter six','c6'],'report':['','report']};
 let trail=[];
 function go(id,push=true){
   if(!IDS.includes(id))id='open';
@@ -1300,10 +1300,11 @@ function go(id,push=true){
 }
 const back=()=>{const p=trail.pop();if(p){history.pushState(null,'',location.pathname+location.search+'#'+p);const run=()=>go(p,false);run()}else{const i=IDS.indexOf(document.body.dataset.screen);if(document.body.dataset.screen!=='open')go('open',false)}};
 $('#startBtn').addEventListener('click',()=>go('c1'));
-$('#next').addEventListener('click',()=>{const t=$('#next').dataset.to;if(t)go(t)});
+const goTo=t=>{if(t==='report'){location.href='report.html';return}go(t)};
+$('#next').addEventListener('click',()=>{const t=$('#next').dataset.to;if(t)goTo(t)});
 $('#back').addEventListener('click',back);
 addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;
-  if(e.key==='ArrowRight'){const t=$('#next').dataset.to;if(t)go(t)}if(e.key==='ArrowLeft')back()});
+  if(e.key==='ArrowRight'){const t=$('#next').dataset.to;if(t)goTo(t)}if(e.key==='ArrowLeft')back()});
 addEventListener('popstate',()=>{const id=decodeURIComponent(location.hash.slice(1))||'open';if(id!==document.body.dataset.screen)go(id,false)});
 
 /* fold guard: a lower band that would sit half under the footer fade in the first view is pushed just past the fold, its paper edge left peeking as the scroll cue */

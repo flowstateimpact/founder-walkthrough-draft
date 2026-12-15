@@ -11,7 +11,9 @@
 @font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Medium.woff2) format("woff2");font-weight:500}
 :root{--ink:#1a1816;--ink2:#24211e;--bone:#ebe6dc;--bone2:#d9d2c4;--mute:#a59f94;--or:#E27F22}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+@media print{.cta,.noprint{display:none!important}body{font-size:16px}section{margin-top:60px;break-inside:avoid-page}.it{break-inside:avoid-page}.wrap{padding:36px 40px}}
 body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#2e2a25 0,var(--ink) 60%);background-color:var(--ink);color:var(--bone);font:400 19px/1.6 "General Sans",system-ui,sans-serif}
 a{color:var(--bone);text-decoration-color:var(--or);text-underline-offset:4px}
 .wrap{max-width:1180px;margin:0 auto;padding:56px 40px 120px}
@@ -60,12 +62,14 @@ th{font-weight:500;font-size:15px;color:#5d574d}
 <body>
 <div class="wrap">
 
-<div class="kick">FlowState Impact, internal report, 15 December 2026</div>
+<div class="kick noprint">You have reached the end of the walkthrough. This is the report on it.</div>
+<div class="kick" style="margin-top:8px">FlowState Impact, internal report, 15 December 2026</div>
 <h1>The founder walkthrough, from a course to a working table.</h1>
 <p class="lede">An interactive walkthrough that a founder works through to set out their whole business, built in our own words and look on the step order of the Bridge for Billions programme, with two books as add-ons. This report covers what was read, what was checked, and the two design iterations so far.</p>
 <div class="cta">
-<a class="tag" href="./">Open version 2, the current design</a>
-<a class="ghost" href="v1/">Open version 1</a>
+<a class="tag" href="founder-walkthrough-report.pdf" download>Download the report (PDF)</a>
+<a class="ghost" href="./">Walk through it again</a>
+<a class="ghost" href="v1/">See version 1</a>
 </div>
 
 <section>
