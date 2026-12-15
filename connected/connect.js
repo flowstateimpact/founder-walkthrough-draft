@@ -20,7 +20,7 @@
   .fw-go:hover{background:var(--accent-deep);color:var(--white)}
   .fw-skip{font:16px var(--sans);background:none;border:0;color:var(--pen-2);text-decoration:underline;cursor:pointer;padding:0}
   .fw-note{font:15px var(--sans);color:var(--pen-2);margin-top:18px}
-  .fw-who{position:fixed;top:14px;right:var(--m);z-index:60;font:14px var(--sans);color:var(--dim)}
+  .fw-who{position:fixed;top:52px;right:var(--m);z-index:60;font:14px var(--sans);color:var(--dim)}
   .fw-who button{font:inherit;color:var(--dim);background:none;border:0;text-decoration:underline;cursor:pointer;margin-left:8px}`;
 
   function sheet() {

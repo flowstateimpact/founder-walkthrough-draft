@@ -794,7 +794,7 @@ td.ch-mark span{display:inline-block;width:12px;height:12px;background:var(--acc
     <p class="lede" data-w="1.standfirst">Over eight chapters you set out what you sell, who pays for it and where the money goes. Each answer becomes a sheet on the table, and any sheet can be changed later.</p>
     <div class="start-row">
       <button class="tag" id="startBtn"><b data-w="1.button">Begin with what you offer</b><small data-w="1.button.small">Chapter one, 16 steps</small></button>
-      <span class="saved-note" data-w="1.note">Your answers are saved on this device after each step. You can stop anywhere and return to the same page.</span>
+      <span class="saved-note" data-w="1.note">Sign in and your answers are saved online after each step, so you can stop anywhere and pick up on any device.</span>
     </div>
     <ul class="chlist" id="chlist" aria-label="The eight chapters"></ul>
   </div>
@@ -1278,7 +1278,7 @@ $('#strip').addEventListener('pointermove',e=>{const sv=e.target.closest('svg.ca
 $('#strip').addEventListener('pointerleave',()=>$$('#strip .xh').forEach(x=>x.innerHTML=''));
 
 /* ---------- navigation: open > c1 > 1.1 > 1.14 > c6 > 6.16 > c7 > c8; back follows the visited trail ---------- */
-const NEXT={'open':['Begin chapter one','c1'],'c1':['Step 1, three guesses','1.1'],'1.1':['Next in this draft: step 14','1.14'],'1.14':['Chapter two','c2'],'c6':['Step 16, the three futures','6.16'],'6.16':['Next in this draft: chapter seven','c7'],'c7':['Chapter eight','c8'],'c8':['The report on this draft','report'],
+const NEXT={'open':['Begin chapter one','c1'],'c1':['Step 1, three guesses','1.1'],'1.1':['Next in this draft: step 14','1.14'],'1.14':['Chapter two','c2'],'c6':['Step 16, the three futures','6.16'],'6.16':['Next in this draft: chapter seven','c7'],'c7':['Chapter eight','c8'],'c8':['Your firm, on paper','report'],
   'c2':['Chapter three','c3'],'c3':['Chapter four','c4'],'c4':['Chapter five','c5'],'c5':['Chapter six','c6'],'report':['','report']};
 let trail=[];
 function go(id,push=true){
@@ -1304,7 +1304,7 @@ function go(id,push=true){
 }
 const back=()=>{const p=trail.pop();if(p){history.pushState(null,'',location.pathname+location.search+'#'+p);const run=()=>go(p,false);run()}else{const i=IDS.indexOf(document.body.dataset.screen);if(document.body.dataset.screen!=='open')go('open',false)}};
 $('#startBtn').addEventListener('click',()=>go('c1'));
-const goTo=t=>{if(t==='report'){location.href='report.html';return}go(t)};
+const goTo=t=>{if(t==='report'){location.href='your-firm.html';return}go(t)};
 $('#next').addEventListener('click',()=>{const t=$('#next').dataset.to;if(t)goTo(t)});
 $('#back').addEventListener('click',back);
 addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;

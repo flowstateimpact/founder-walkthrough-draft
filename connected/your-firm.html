@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your firm, on paper</title>
+<style>
+@font-face{font-family:"Zodiak";src:url(fonts/zodiak-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Zodiak";src:url(fonts/zodiak-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Medium.woff2) format("woff2");font-weight:500}
+:root{--ink:#0B0B0B;--white:#F2F2F0;--dim:rgba(242,242,240,.7);--hair:rgba(242,242,240,.16);--bone:#E8E2D6;--bone-3:#C9C0AE;--pen:#1C1915;--pen-2:rgba(28,25,21,.7);--pen-hair:rgba(28,25,21,.16);--kraft:#CDBEA3;--accent:#E27F22;--m:clamp(18px,3vw,48px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--white);font:19px/1.55 "General Sans",system-ui,sans-serif;padding:var(--m) var(--m) 80px}
+.head{max-width:1100px;margin:0 auto 48px}
+.kicker{color:var(--dim);font-size:15px;letter-spacing:.05em}
+h1{font:400 clamp(46px,8vw,112px)/.95 "Zodiak",Georgia,serif;margin:.25em 0 .2em}
+.lede{color:var(--dim);max-width:52ch;margin:0}
+.bar{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:30px}
+.bar a,.bar button{font:500 17px "General Sans",sans-serif;color:var(--white)}
+.bar button{background:var(--accent);color:var(--ink);border:0;padding:14px 22px;cursor:pointer}
+.sheets{max-width:1100px;margin:0 auto;display:grid;gap:34px}
+.sheet{background:var(--bone);color:var(--pen);padding:clamp(24px,4vw,52px);box-shadow:0 26px 52px rgba(0,0,0,.5);position:relative}
+.sheet:nth-child(2){transform:rotate(.35deg)}.sheet:nth-child(3){transform:rotate(-.3deg)}
+.sheet .no{position:absolute;right:clamp(20px,3vw,44px);top:clamp(14px,2vw,28px);font:700 clamp(54px,7vw,96px)/1 "Zodiak",serif;color:var(--bone-3)}
+.sheet h2{font:400 clamp(30px,4vw,48px)/1.05 "Zodiak",serif;margin:0 0 6px;max-width:16ch}
+.sheet .sub{color:var(--pen-2);margin:0 0 26px;font-size:17px}
+dl{margin:0;display:grid;grid-template-columns:minmax(160px,240px) 1fr;border-top:2px solid var(--pen)}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--pen-hair)}
+dt{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--pen-2);padding-right:20px}
+dd{font-family:"Zodiak",serif;font-size:22px}
+dd .mark{box-shadow:inset 0 -.35em 0 rgba(226,127,34,.45)}
+dd.empty{font-family:"General Sans",sans-serif;font-size:17px;color:var(--pen-2);font-style:italic}
+.group{padding:16px 0;border-bottom:1px solid var(--pen-hair)}
+.group b{font:400 24px "Zodiak",serif;box-shadow:inset 0 -.35em 0 rgba(226,127,34,.45)}
+.group p{margin:6px 0 0}
+.foot{max-width:1100px;margin:40px auto 0;color:var(--dim);font-size:15px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{color:var(--dim)}
+@media (max-width:640px){dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}}
+@media print{body{background:#fff;padding:0}.bar,.foot,.fw-who,.fw-veil{display:none!important}.head{color:var(--pen)}.kicker,.lede{color:var(--pen-2)}
+.sheet{box-shadow:none;transform:none!important;break-inside:avoid;border:1px solid var(--pen-hair)}}
+</style>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="connect.js"></script>
+</head>
+<body>
+<header class="head">
+  <div class="kicker">Founder walkthrough</div>
+  <h1>Your firm, on paper.</h1>
+  <p class="lede">Everything you have set down so far, gathered on three sheets. Change any answer in the walkthrough and this page follows.</p>
+  <div class="bar"><button type="button" id="print">Save as PDF</button><a href="./">Back into the walkthrough</a></div>
+</header>
+<main class="sheets" id="sheets"></main>
+<div class="foot"><span>Working draft. Your answers stay private to you and the FlowStãte team.</span><a href="report.html">About this draft</a></div>
+<script>
+(() => {
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem('fw.design02') || '{}'); } catch (e) {}
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const row = (k, v) => '<dt>' + k + '</dt>' + (String(v || '').trim() ? '<dd><span class="mark">' + esc(v) + '</span></dd>' : '<dd class="empty">Not answered yet</dd>');
+  const GROUPS = {shops:'Corner shop owners',kitchens:'Restaurant kitchens',home:'Home cooks in flats',canteens:'Office canteens',grocers:'London grocers',caterers:'Wedding caterers'};
+  const b = S.bets || {}, f = S.facts || {}, c = S.causes || {};
+  const trading = +S.trading === 1;
+  const one = trading
+    ? row('Where you stand', 'We already sell') + row('Sales last year', f.sales ? f.currency + ' ' + f.sales : '') + row('Customers now', f.customersNow) + row('Legal form', f.form)
+    : row('Where you stand', S.trading === undefined ? '' : 'We are starting') + row('Your price guess', b.price ? b.currency + ' ' + b.price + ' per ' + b.unit : '') + row('Customers in year one', b.customers) + row('Your nearest rival', b.rival);
+  const chosen = (S.chosen || []).map(id => '<div class="group"><b>' + esc(GROUPS[id] || id) + '</b>' + ((S.reasons || {})[id] ? '<p>' + esc(S.reasons[id]) + '</p>' : '<p class="empty">No reason written yet</p>') + '</div>').join('');
+  document.getElementById('sheets').innerHTML =
+    '<section class="sheet"><span class="no">1</span><h2>What you offer</h2><p class="sub">Your opening guesses, sealed to test later.</p><dl>' + one + '</dl></section>' +
+    '<section class="sheet"><span class="no">2</span><h2>Who you serve</h2><p class="sub">The customer groups you chose to start with, and why.</p>' + (chosen || '<dl>' + row('Customer groups', '') + '</dl>') + '</section>' +
+    '<section class="sheet"><span class="no">3</span><h2>How the money moves</h2><p class="sub">What would push your cash into a hard, likely or bright year.</p><dl>' +
+      row('Hard year', c.hard) + row('Likely year', c.likely) + row('Bright year', c.bright) + row('Note to a lender', S.lender) + '</dl></section>';
+  document.getElementById('print').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>
