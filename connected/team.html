@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Founder walkthrough, team view</title>
+<style>
+:root{--ink:#0B0B0B;--white:#F2F2F0;--dim:rgba(242,242,240,.7);--hair:rgba(242,242,240,.16);--bone:#E8E2D6;--pen:#1C1915;--pen-2:rgba(28,25,21,.7);--pen-hair:rgba(28,25,21,.16);--accent:#E27F22;--m:clamp(18px,3vw,48px)}
+@font-face{font-family:"Zodiak";src:url(fonts/zodiak-400.woff2) format("woff2")}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Regular.woff2) format("woff2")}
+body{margin:0;background:var(--ink);color:var(--white);font:18px/1.5 "General Sans",system-ui,sans-serif;padding:var(--m)}
+h1{font:400 clamp(40px,6vw,84px)/1 "Zodiak",Georgia,serif;margin:.4em 0 .2em}
+.lede{color:var(--dim);max-width:46ch;margin:0 0 40px}
+.bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+button,input{font:inherit}
+button{background:var(--accent);color:var(--ink);border:0;padding:12px 18px;font-weight:600;cursor:pointer}
+button.ghost{background:none;color:var(--dim);text-decoration:underline;padding:0}
+input{background:transparent;color:var(--white);border:0;border-bottom:1px solid var(--hair);padding:10px 0;min-width:280px}
+.ledger{background:var(--bone);color:var(--pen);padding:clamp(18px,3vw,36px);box-shadow:0 24px 48px rgba(0,0,0,.5)}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-align:left;color:var(--pen-2);padding:0 12px 12px 0;border-bottom:2px solid var(--pen)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--pen-hair);vertical-align:top}
+tr.open td{background:rgba(226,127,34,.08)}
+pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:420px;overflow:auto}
+.empty{color:var(--pen-2)}
+</style>
+</head>
+<body>
+<h1>Every founder, one ledger</h1>
+<p class="lede">The team's view of the walkthrough: who has signed in, when they last worked, and every answer they have saved.</p>
+<div class="bar" id="bar"></div>
+<div class="ledger"><table><thead><tr><th>Founder</th><th>Last worked</th><th>Answers saved</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody></table></div>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script>
+(async()=>{
+  const bar=document.getElementById('bar'),rows=document.getElementById('rows');
+  if(!window.FWSync){rows.innerHTML='<tr><td colspan="4" class="empty">Not connected yet: the online database has not been set up.</td></tr>';return}
+  const user=await FWSync.session();
+  if(!user){
+    bar.innerHTML='<input id="m" type="email" placeholder="Your team email"><button id="s">Send my link</button><span id="n"></span>';
+    document.getElementById('s').onclick=async()=>{const e=await FWSync.signIn(document.getElementById('m').value.trim());document.getElementById('n').textContent=e?e:'Sent. Tap the link in your email.'};
+    rows.innerHTML='<tr><td colspan="4" class="empty">Sign in with a team email to see founders.</td></tr>';return}
+  const data=await FWSync.allForTeam();
+  const count=s=>{let n=0;const walk=v=>{if(v&&typeof v==='object')Object.values(v).forEach(walk);else if(v!==''&&v!=null&&v!==0)n++};walk(s);return n};
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  bar.innerHTML='<button id="csv">Export all as CSV</button><span>Signed in as '+esc(user.email)+'</span><button class="ghost" id="out">Sign out</button>';
+  document.getElementById('out').onclick=async()=>{await FWSync.signOut();location.reload()};
+  document.getElementById('csv').onclick=()=>{
+    const lines=[['email','last_worked','answers_json']].concat(data.map(r=>[r.email,r.updated_at,JSON.stringify(r.state)]));
+    const csv=lines.map(l=>l.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='founder-answers.csv';a.click()};
+  if(!data.length){rows.innerHTML='<tr><td colspan="4" class="empty">No founders yet, or this email is not on the team list.</td></tr>';return}
+  rows.innerHTML=data.map((r,i)=>'<tr data-i="'+i+'"><td>'+esc(r.email||'')+'</td><td>'+new Date(r.updated_at).toLocaleString('en-GB')+'</td><td>'+count(r.state)+'</td><td><button class="ghost">Open</button></td></tr>').join('');
+  rows.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const nx=tr.nextElementSibling;
+    if(nx&&nx.classList.contains('detail')){nx.remove();tr.classList.remove('open');return}
+    tr.classList.add('open');tr.insertAdjacentHTML('afterend','<tr class="detail"><td colspan="4"><pre>'+esc(JSON.stringify(data[+tr.dataset.i].state,null,2))+'</pre></td></tr>')};
+})();
+</script>
+</body>
+</html>
