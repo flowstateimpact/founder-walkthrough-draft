@@ -764,7 +764,32 @@ td.ch-mark span{display:inline-block;width:12px;height:12px;background:var(--acc
   .ledger-sheet td.n{padding-left:4px;padding-right:4px}
 }
 
+/* the chapter-done turn: a ledger sheet dealt onto the table; the orange tick is the founder's mark, drawn once */
+.fw-done{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(11,11,11,.8);opacity:0;transition:opacity .38s var(--ease)}
+.fw-done.on{opacity:1}
+.dn-sheet{box-sizing:border-box;width:min(560px,calc(100vw - 32px));padding:clamp(30px,5vw,54px) clamp(24px,5vw,58px) clamp(26px,4vw,42px) clamp(70px,8vw,96px);
+  box-shadow:var(--lift-2);transform:translateY(60px) rotate(2.4deg);transition:transform .7s var(--ease);--lo:118px}
+.fw-done.on .dn-sheet{transform:translateY(0) rotate(-1.1deg)}
+.dn-k{font:500 var(--t-label)/1.3 var(--sans);color:var(--pen-2);margin:0 0 10px}
+.dn-sheet h2{display:flex;align-items:flex-end;gap:14px;font:400 clamp(40px,5.4vw,64px)/1 var(--serif);margin:0 0 22px;color:var(--pen)}
+.dn-tk{position:relative;display:inline-block;width:.8em;height:.8em;flex:none;--mw:4;--md:.45s}
+.dn-l{font:400 var(--t-lede)/1.35 var(--serif);margin:0 0 6px}
+.dn-h{font:400 var(--t-body)/1.5 var(--sans);color:var(--pen-2);margin:0 0 30px;max-width:36ch}
+.dn-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.dn-see{font:600 17px/1 var(--sans);color:var(--bone);background:var(--pen);padding:15px 22px 14px;text-decoration:none;border-radius:1px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.dn-see:hover{background:#000}
+.dn-on{font:500 17px/1 var(--sans);color:var(--pen);background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 3px;cursor:pointer}
+.dn-see:focus-visible,.dn-on:focus-visible{outline:2px solid var(--pen);outline-offset:4px}
+.still .fw-done,.still .dn-sheet{transition:none}
+@media (max-width:760px){.dn-sheet{padding-left:clamp(62px,16vw,80px);--lo:104px}}
+/* orange marks only the founder's own words: the done tick and the sealed stamp take ink; the working-draft label goes */
+.dn-tk path,.dn-tk svg *{stroke:var(--pen)!important}
+.stamp{color:var(--pen);border-color:var(--pen)}
+.drawer .label span svg.tick path{stroke:currentColor}
+.draft{display:none!important}
+
 </style>
+<script src="report-lines.js"></script>
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="config.js"></script>
 <script src="sync.js"></script>
@@ -924,6 +949,7 @@ if(seed){S=clone(DEF);
   if(/table/.test(seed)){S.view='table';S.chosen=['shops','kitchens'];S.reasons={shops:'They told us twice the packs go stale'}}
   save()}
 
+if(S.causesSample===undefined)S.causesSample=!S.causesMine;
 /* ---------- the mini icon set: 24 grid, stroke 1.6, round caps and joins ---------- */
 const ICON={
  bubbles:'<circle cx="8.5" cy="14.5" r="5"/><circle cx="17" cy="7.5" r="3.2"/><circle cx="18.3" cy="17.5" r="2.2"/>',
@@ -1272,7 +1298,7 @@ function buildMoney(){
 }
 function paintLender(){const l=$('.lender'),has=(S.lender||'').trim().length>0;l.classList.toggle('has',has);if(has&&!$('.lender .mk'))$('.lender').insertAdjacentHTML('beforeend',mk('under','lu'))}
 $('#lenderNote').addEventListener('input',e=>{S.lender=e.target.value;save();paintLender()});
-$('#strip').addEventListener('input',e=>{const k=e.target.dataset.cause;if(!k)return;S.causes[k]=e.target.value;save();e.target.parentNode.classList.toggle('has',!!e.target.value.trim())});
+$('#strip').addEventListener('input',e=>{const k=e.target.dataset.cause;if(!k)return;S.causes[k]=e.target.value;S.causesSample=false;S.causesMine=Object.assign({},S.causesMine,{[k]:1});save();e.target.parentNode.classList.toggle('has',!!e.target.value.trim())});
 $('#strip').addEventListener('pointermove',e=>{const sv=e.target.closest('svg.cash');if(!sv)return;const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*VW,m=Math.min(36,Math.max(1,Math.round((x-X0)/(X1-X0)*35+1)));
   $$('#strip svg.cash').forEach((s,i)=>{const v=LINES[FUT[i][0]].cash[m-1],X=mx(m),right=X<VW-150;$('.xh',s).innerHTML=`<line x1="${X}" y1="${Y0}" x2="${X}" y2="${Y1}"/><circle cx="${X}" cy="${my(v)}" r="4" fill="#1C1915"/><text x="${right?X+8:X-8}" y="${Y0+14}" text-anchor="${right?'start':'end'}">Month ${m}: ${n0(v)}</text>`})});
 $('#strip').addEventListener('pointerleave',()=>$$('#strip .xh').forEach(x=>x.innerHTML=''));
@@ -1281,9 +1307,27 @@ $('#strip').addEventListener('pointerleave',()=>$$('#strip .xh').forEach(x=>x.in
 const NEXT={'open':['Begin chapter one','c1'],'c1':['Step 1, three guesses','1.1'],'1.1':['Next in this draft: step 14','1.14'],'1.14':['Chapter two','c2'],'c6':['Step 16, the three futures','6.16'],'6.16':['Next in this draft: chapter seven','c7'],'c7':['Chapter eight','c8'],'c8':['Your firm, on paper','report'],
   'c2':['Chapter three','c3'],'c3':['Chapter four','c4'],'c4':['Chapter five','c5'],'c5':['Chapter six','c6'],'report':['','report']};
 let trail=[];
+function fwProgress(prev,id){
+  if(!Array.isArray(S.done))S.done=[];if(!Array.isArray(S.seen))S.seen=[];
+  const m=/^c(\d)$/.exec(id),pc=prev&&SCR[prev]?SCR[prev].ch:0;let ch=false,turn=0;
+  if(m){const n=+m[1];if(n>(+S.reached||0)){S.reached=n;ch=true}
+    if(pc>=1&&pc===n-1&&!S.done.includes(pc)){S.done.push(pc);ch=true;turn=pc}}
+  else if(id!=='open'&&!S.seen.includes(id)){S.seen.push(id);ch=true}
+  if(ch)save();if(turn)setTimeout(()=>doneTurn(turn),RM?0:420)}
+function doneTurn(n){const W=window.FWReportLines;if(!W||$('.fw-done'))return;
+  const t=W.done_turn,c=W.chapters[n],esc=x=>String(x).replace(/[&<>"]/g,z=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[z]));
+  const v=document.createElement('div');v.className='fw-done';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-labelledby','fwdT');
+  v.innerHTML=`<div class="paper dn-sheet"><p class="dn-k">${esc(c.title)}</p>
+   <h2 id="fwdT"><span>${esc(t.title.replace('{chapter}',c.number).replace('{n}',n))}</span><span class="dn-tk">${mk('tick')}</span></h2>
+   <p class="dn-l">${esc(t.line)}</p><p class="dn-h">${esc(c.holds)}</p>
+   <div class="dn-row"><a class="dn-see" href="your-firm.html#ch-${n}">${esc(t.see)}</a><button type="button" class="dn-on">${esc(t.carry_on)}</button></div></div>`;
+  const close=()=>{v.classList.remove('on');setTimeout(()=>v.remove(),RM?0:380);removeEventListener('keydown',kd,true)};
+  const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='Tab'){const f=[$('.dn-see',v),$('.dn-on',v)],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+1)%2].focus()}else e.stopPropagation()};
+  v.addEventListener('click',e=>{if(e.target===v||e.target.closest('.dn-on'))close()});addEventListener('keydown',kd,true);
+  document.body.appendChild(v);void v.offsetWidth;v.classList.add('on');$('.dn-see',v).focus({preventScroll:true})}
 function go(id,push=true){
   if(!IDS.includes(id))id='open';
-  const prev=document.body.dataset.screen;
+  const prev=document.body.dataset.screen;fwProgress(prev,id);
   if(push&&prev&&prev!==id)trail.push(prev);
   const run=()=>{
     document.body.dataset.screen=id;
@@ -1304,7 +1348,7 @@ function go(id,push=true){
 }
 const back=()=>{const p=trail.pop();if(p){history.pushState(null,'',location.pathname+location.search+'#'+p);const run=()=>go(p,false);run()}else{const i=IDS.indexOf(document.body.dataset.screen);if(document.body.dataset.screen!=='open')go('open',false)}};
 $('#startBtn').addEventListener('click',()=>go('c1'));
-const goTo=t=>{if(t==='report'){location.href='your-firm.html';return}go(t)};
+const goTo=t=>{if(t==='report'){if(SCR[document.body.dataset.screen]&&SCR[document.body.dataset.screen].ch===8){if(!Array.isArray(S.done))S.done=[];if(!S.done.includes(8))S.done.push(8);save()}const leave=()=>{location.href='your-firm.html'};if(window.FWSync&&FWSync.pushNow){Promise.race([FWSync.pushNow(S),new Promise(r=>setTimeout(r,1500))]).then(leave,leave)}else leave();return}go(t)};
 $('#next').addEventListener('click',()=>{const t=$('#next').dataset.to;if(t)goTo(t)});
 $('#back').addEventListener('click',back);
 addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;

@@ -4,7 +4,27 @@
 (() => {
   const KEY = 'fw.design02', STAMP = 'fw.stamp', SKIP = 'fw.skipSignin';
   const S = window.FWSync;
-  if (!S) return;                                         // no config yet: the page works exactly as before
+
+  // "Your plan so far": always on the page, signed in or not, connected or not. The signed-in line joins it.
+  const barCss = `
+  .fw-who{position:fixed;top:52px;right:var(--m);z-index:60;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;justify-content:flex-end;font:14px var(--sans);color:var(--dim)}
+  .fw-who button{font:inherit;color:var(--dim);background:none;border:0;text-decoration:underline;cursor:pointer;margin-left:8px}
+  .fw-plan{font:500 15px var(--sans);color:var(--white);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:border-color .2s}
+  .fw-plan:hover,.fw-plan:focus-visible{border-bottom-color:var(--white)}
+  @media (max-width:760px){.fw-who{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));right:var(--m);gap:12px}.fw-who .fw-mail{display:none}}`;
+  let bar = null;
+  function planBar() {
+    if (bar) return bar;
+    const st = document.createElement('style'); st.textContent = barCss; document.head.appendChild(st);
+    bar = document.createElement('div'); bar.className = 'fw-who';
+    const a = document.createElement('a'); a.className = 'fw-plan'; a.href = 'your-firm.html';
+    a.textContent = ((window.FWReportLines || {}).walkthrough || {}).plan_link || '';
+    bar.appendChild(a); document.body.appendChild(bar);
+    return bar;
+  }
+  document.addEventListener('DOMContentLoaded', planBar);
+  window.FWStamp = () => { try { localStorage.setItem(STAMP, new Date().toISOString()); } catch (e) {} };
+  if (!S) return;                                         // no config yet: the page works exactly as before, plan link included
 
   const css = `
   .fw-veil{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(11,11,11,.82);backdrop-filter:blur(3px)}
@@ -19,9 +39,7 @@
   .fw-go{font:600 17px var(--sans);background:var(--accent);color:var(--ink);border:0;padding:14px 22px;cursor:pointer}
   .fw-go:hover{background:var(--accent-deep);color:var(--white)}
   .fw-skip{font:16px var(--sans);background:none;border:0;color:var(--pen-2);text-decoration:underline;cursor:pointer;padding:0}
-  .fw-note{font:15px var(--sans);color:var(--pen-2);margin-top:18px}
-  .fw-who{position:fixed;top:52px;right:var(--m);z-index:60;font:14px var(--sans);color:var(--dim)}
-  .fw-who button{font:inherit;color:var(--dim);background:none;border:0;text-decoration:underline;cursor:pointer;margin-left:8px}`;
+  .fw-note{font:15px var(--sans);color:var(--pen-2);margin-top:18px}`;
 
   function sheet() {
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -48,15 +66,14 @@
     document.body.appendChild(v);
   }
 
+  window.FWSignIn = () => { if (!document.querySelector('.fw-veil')) sheet(); };   // the refused page's sign-in button
+
   function badge(user) {
-    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    const b = document.createElement('div'); b.className = 'fw-who';
+    const b = document.createElement('span'); b.className = 'fw-mail';
     b.innerHTML = `Saved online as ${user.email.replace(/</g, '')}<button type="button">Sign out</button>`;
     b.querySelector('button').addEventListener('click', async () => { await S.signOut(); location.reload(); });
-    document.body.appendChild(b);
+    planBar().prepend(b);
   }
-
-  window.FWStamp = () => { try { localStorage.setItem(STAMP, new Date().toISOString()); } catch (e) {} };
 
   document.addEventListener('DOMContentLoaded', async () => {
     const user = await S.session();

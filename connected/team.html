@@ -25,6 +25,9 @@ tr.open td{background:rgba(226,127,34,.08)}
 .ledger button.ghost{color:var(--pen);font-weight:500}
 pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:420px;overflow:auto}
 .empty{color:var(--pen-2)}
+td.acts{white-space:nowrap;text-align:right}
+a.plan{color:var(--pen);font-weight:600;text-decoration:none;border-bottom:1px solid var(--pen);padding-bottom:2px;margin-right:22px}
+a.plan:hover{border-bottom-width:2px}
 </style>
 </head>
 <body>
@@ -32,6 +35,7 @@ pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0;max
 <p class="lede">The team's view of the walkthrough: who has signed in, when they last worked, and every answer they have saved.</p>
 <div class="bar" id="bar"></div>
 <div class="ledger"><table><thead><tr><th>Founder</th><th>Last worked</th><th>Answers saved</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody></table></div>
+<script src="report-lines.js"></script>
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="config.js"></script>
 <script src="sync.js"></script>
@@ -54,8 +58,9 @@ pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0;max
     const csv=lines.map(l=>l.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='founder-answers.csv';a.click()};
   if(!data.length){rows.innerHTML='<tr><td colspan="4" class="empty">No founders yet, or this email is not on the team list.</td></tr>';return}
-  rows.innerHTML=data.map((r,i)=>'<tr data-i="'+i+'"><td>'+esc(r.email||'')+'</td><td>'+new Date(r.updated_at).toLocaleString('en-GB')+'</td><td>'+count(r.state)+'</td><td><button class="ghost">Open</button></td></tr>').join('');
-  rows.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const nx=tr.nextElementSibling;
+  const VP=((window.FWReportLines||{}).team||{}).view_plan||'';
+  rows.innerHTML=data.map((r,i)=>'<tr data-i="'+i+'"><td>'+esc(r.email||'')+'</td><td>'+new Date(r.updated_at).toLocaleString('en-GB')+'</td><td>'+count(r.state)+'</td><td class="acts"><a class="plan" href="your-firm.html?u='+encodeURIComponent(r.user_id||'')+'">'+esc(VP)+'</a><button class="ghost">Open</button></td></tr>').join('');
+  rows.onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-i]');if(!tr)return;const nx=tr.nextElementSibling;
     if(nx&&nx.classList.contains('detail')){nx.remove();tr.classList.remove('open');return}
     tr.classList.add('open');tr.insertAdjacentHTML('afterend','<tr class="detail"><td colspan="4"><pre>'+esc(JSON.stringify(data[+tr.dataset.i].state,null,2))+'</pre></td></tr>')};
 })();
