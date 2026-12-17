@@ -23,8 +23,16 @@
     return bar;
   }
   document.addEventListener('DOMContentLoaded', planBar);
-  window.FWStamp = () => { try { localStorage.setItem(STAMP, new Date().toISOString()); } catch (e) {} };
-  if (!S) return;                                         // no config yet: the page works exactly as before, plan link included
+  // Saves made while the page starts (opening on a step link counts the visit and saves) must not stamp this device
+  // as newer or go online before the saved copy is checked: on a fresh device that wiped the founder's saved row.
+  // Until the check below has run, saves stay on this device only.
+  let ready = !S;
+  window.FWStamp = () => { if (!ready) return; try { localStorage.setItem(STAMP, new Date().toISOString()); } catch (e) {} };
+  if (!S) return;
+  const rawPush = S.push, rawPushNow = S.pushNow;
+  S.push = st => { if (ready) rawPush(st); };
+  if (rawPushNow) S.pushNow = st => ready ? rawPushNow(st) : Promise.resolve();
+  const local = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };                                         // no config yet: the page works exactly as before, plan link included
 
   const css = `
   .fw-veil{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(11,11,11,.82);backdrop-filter:blur(3px)}
@@ -77,7 +85,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     const user = await S.session();
-    if (!user) { if (!sessionStorage.getItem(SKIP)) sheet(); return; }
+    if (!user) { ready = true; if (!sessionStorage.getItem(SKIP)) sheet(); return; }
     badge(user);
     const remote = await S.pull();
     const localAt = localStorage.getItem(STAMP) || '';
@@ -86,8 +94,10 @@
       localStorage.setItem(STAMP, remote.updated_at);
       sessionStorage.setItem('fw.pulled', '1');
       location.reload();
-    } else if (!remote) {
-      try { S.push(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+      return;
     }
+    ready = true;
+    if (!remote) rawPush(local());                       // first save of this founder's row
+    else if (localAt && localAt > remote.updated_at) rawPush(local());   // this device really was newer (stamped only by real saves)
   });
 })();
