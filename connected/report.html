@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founder walkthrough: report, 15 December 2026</title>
+<style>
+@font-face{font-family:Zodiak;src:url(fonts/zodiak-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Zodiak;src:url(fonts/zodiak-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Medium.woff2) format("woff2");font-weight:500}
+:root{--ink:#1a1816;--ink2:#24211e;--bone:#ebe6dc;--bone2:#d9d2c4;--mute:#a59f94;--or:#E27F22}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+@media print{.cta,.noprint{display:none!important}body{font-size:16px}section{margin-top:60px;break-inside:avoid-page}.it{break-inside:avoid-page}.wrap{padding:36px 40px}}
+body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#2e2a25 0,var(--ink) 60%);background-color:var(--ink);color:var(--bone);font:400 19px/1.6 "General Sans",system-ui,sans-serif}
+a{color:var(--bone);text-decoration-color:var(--or);text-underline-offset:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 40px 120px}
+.kick{color:var(--mute);font-size:15px;font-weight:500;display:flex;gap:14px;align-items:center}
+.kick:before{content:"";width:40px;height:1px;background:var(--mute)}
+h1{font:400 clamp(52px,8vw,112px)/.98 Zodiak,serif;margin:22px 0 28px;letter-spacing:-.01em}
+h2{font:400 clamp(36px,4.4vw,58px)/1.05 Zodiak,serif;margin:0 0 22px}
+h3{font:400 28px/1.2 Zodiak,serif;margin:0 0 10px}
+.lede{font-size:23px;max-width:760px;color:var(--bone2)}
+.cta{display:flex;flex-wrap:wrap;gap:18px;margin:38px 0 0}
+.tag{display:inline-flex;align-items:center;gap:14px;background:var(--or);color:#1a1816;padding:18px 30px 18px 38px;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);font:400 26px/1 Zodiak,serif;text-decoration:none}
+.tag:before{content:"";width:10px;height:10px;border-radius:50%;background:#1a1816}
+.ghost{display:inline-flex;align-items:center;padding:18px 26px;border:1px solid #5a544b;font:400 22px/1 Zodiak,serif;text-decoration:none}
+section{margin-top:110px}
+.sheet{background:var(--bone);color:var(--ink);padding:44px 48px;box-shadow:18px 24px 50px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.4) inset;position:relative}
+.sheet.ledger{background-image:repeating-linear-gradient(transparent 0 37px,#cfc6b5 37px 38px)}
+.sheet.graph{background-image:linear-gradient(#d6cfc1 1px,transparent 1px),linear-gradient(90deg,#d6cfc1 1px,transparent 1px);background-size:24px 24px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #4a453e;border-bottom:1px solid #4a453e}
+.nums div{padding:28px 22px;border-right:1px solid #4a453e}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:400 72px/1 Zodiak,serif;color:var(--bone)}
+.nums span{color:var(--mute);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:14px 0 14px 40px;border-bottom:1px solid #cfc6b5;position:relative}
+.list li:before{content:"";position:absolute;left:4px;top:22px;width:16px;height:9px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.list.open li:before{border:2px dashed var(--ink);border-radius:50%;width:14px;height:14px;transform:none;top:20px}
+.list.dark li{border-color:#3a362f}
+.list.dark li:before{border-color:var(--bone)}
+.mark{background:linear-gradient(transparent 62%,rgba(226,127,34,.55) 62% 88%,transparent 88%)}
+.it{display:grid;grid-template-columns:120px 1fr;gap:28px;margin-bottom:70px}
+.it .n{font:400 140px/.8 Zodiak,serif;color:#3b3731}
+figure{margin:0}
+figure img{width:100%;display:block;box-shadow:16px 22px 44px rgba(0,0,0,.55)}
+figcaption{color:var(--mute);font-size:15px;margin-top:12px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.shots.three{grid-template-columns:1.4fr 1fr 1fr}
+.pull{font:400 clamp(30px,3.4vw,44px)/1.2 Zodiak,serif;border-left:3px solid var(--or);padding-left:28px;max-width:900px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #cfc6b5;vertical-align:top}
+th{font-weight:500;font-size:15px;color:#5d574d}
+.foot{margin-top:120px;color:var(--mute);font-size:15px;border-top:1px solid #3a362f;padding-top:22px}
+@media(max-width:820px){.wrap{padding:36px 20px 80px}.two,.shots,.shots.three{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.it{grid-template-columns:1fr}.it .n{font-size:90px}.sheet{padding:30px 24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kick noprint">You have reached the end of the walkthrough. This is the report on it.</div>
+<div class="kick" style="margin-top:8px">FlowState Impact, internal report, 15 December 2026</div>
+<h1>The founder walkthrough, from a course to a working table.</h1>
+<p class="lede">An interactive walkthrough that a founder works through to set out their whole business, built in our own words and look on the step order of a founder programme, with two books as add-ons. This report covers what was read, what was checked, and the two design iterations so far.</p>
+<div class="cta">
+<a class="tag" href="../founder-walkthrough-report.pdf" download>Download the report (PDF)</a>
+<a class="ghost" href="./">Walk through it again</a>
+<a class="ghost" href="../v1/">See version 1</a>
+</div>
+
+<section>
+<div class="nums">
+<div><b>107</b><span>steps read and mapped, plus the closing summary</span></div>
+<div><b>163</b><span>answers the walkthrough saves and reuses</span></div>
+<div><b>43</b><span>fixes from the review, all applied</span></div>
+<div><b>2</b><span>design iterations, both built and checked</span></div>
+</div>
+</section>
+
+<section class="two">
+<div>
+<div class="kick">Part one</div>
+<h2>Reading the whole programme.</h2>
+<p>With permission given by phone, every one of the 107 steps across eight modules, and all 13 sections of the closing Executive Summary, were opened and noted in our own words. Eight late steps keep their answer boxes locked until earlier steps are filled, so only their instructions could be read.</p>
+<p>Each step was then mapped to a screen with its own exercise, the answer it saves, the book tool or page that supports it, and a video where one fits. A script checks the map, and it passes.</p>
+</div>
+<div class="sheet">
+<h3>The eight chapters</h3>
+<table>
+<tr><th>Chapter</th><th>Steps</th></tr>
+<tr><td>1. What you offer</td><td>16</td></tr>
+<tr><td>2. Who else they could choose</td><td>10</td></tr>
+<tr><td>3. Who has a say</td><td>9</td></tr>
+<tr><td>4. How the money comes in</td><td>13</td></tr>
+<tr><td>5. Your price, and whether it pays</td><td>12</td></tr>
+<tr><td>6. The numbers ahead</td><td>17</td></tr>
+<tr><td>7. The good it does</td><td>14</td></tr>
+<tr><td>8. How you grow</td><td>16</td></tr>
+<tr><td>Finale. Your business, told back to you</td><td>1</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<div class="kick">Part two</div>
+<h2>Four checks before any design.</h2>
+<div class="two">
+<ul class="list dark">
+<li><b>The money sums.</b> Every calculation was written out and tested on a sample firm across 36 months and three futures. The balance sheet balances in every month. Test result: PASS.</li>
+<li><b>The consultant's review.</b> All 107 steps and the finale were reviewed: 65 kept as they were, 43 fixed. All 61 book page references were confirmed.</li>
+<li><b>The video check.</b> 18 of 20 videos were transcribed and checked for fit. All 18 that returned can be embedded. One video, at step 4.4, does not fit and will be replaced.</li>
+<li><b>The fact check.</b> A conditional pass: everything the walkthrough rests on holds, and five small faults were corrected.</li>
+</ul>
+<div>
+<p class="pull">Two errors in the source course were corrected: a customer loses money below a ratio of 1, not 3, and a customer's value is counted after the cost of serving them.</p>
+<p style="color:var(--bone2);margin-top:28px">Four content changes were also made, each reversible: a first-screen switch for firms that already trade; a long-range goal of growing the firm or handing it on stronger; legal form, owners' drawings, buy-and-resell firms and family, supplier and Islamic finance in the money chapter; and the customer ratio explained as above.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="kick">Part three, the iterations</div>
+<h2>Two versions of one idea: your business, laid out on a table.</h2>
+
+<div class="it">
+<div class="n">1</div>
+<div>
+<h3>Version 1, the first design</h3>
+<p>One designer, no judges, as asked. The idea: a strategist's worktable under one lamp, where the founder's business is laid out sheet by sheet. The dark felt is the table, the paper sheets are the working papers, and orange appears only where the founder commits to something. It covered the opening, step 1.1, where three quick guesses are sealed into a drawer, and step 1.14, a live bubble picture of customer groups.</p>
+<p>Two faults were found on review: the sealed guesses were half hidden by the drawer front, and a label touched its bubble on the phone. You chose this direction to build on, asking for a more editorial voice, larger text and a richer visual language.</p>
+<div class="shots three">
+<figure><img src="../shots/v1-open-1440.jpg" alt="Version 1 opening screen"><figcaption>Opening</figcaption></figure>
+<figure><img src="../shots/v1-s11-sealed-1440.jpg" alt="Version 1 step 1.1"><figcaption>Step 1.1, the drawer</figcaption></figure>
+<figure><img src="../shots/v1-s114-1440.jpg" alt="Version 1 step 1.14"><figcaption>Step 1.14, the bubbles</figcaption></figure>
+</div>
+</div>
+</div>
+
+<div class="it">
+<div class="n">2</div>
+<div>
+<h3>Version 2, built on your choice</h3>
+<p>Every word was rewritten by the narrative director in a magazine editor's register and checked against the banned-word list. The type was rebuilt on a larger scale: body text never below 18 pixels, headlines up to 114. A family of papers was added (index card, kraft, ledger, graph paper, tracing paper, stamped form), with patterns that carry meaning: graph paper where money is drawn, ledger rules where answers are written.</p>
+<ul class="list dark">
+<li>Eight chapter covers, each with its own composition, and a hand-drawn mind map on chapter three.</li>
+<li>Orange marker strokes that appear when the founder commits, as the one thread through every screen.</li>
+<li>A money screen that shows three futures on graph paper, using the tested sample firm's figures exactly.</li>
+<li>A set of small line icons, custom list marks and a drop-cap introduction.</li>
+<li>Every screen checked to fit a laptop and a phone, with nothing cut off, across 24 screenshots.</li>
+</ul>
+<div class="shots">
+<figure><img src="../shots/v2-open-1440.jpg" alt="Version 2 opening"><figcaption>Opening</figcaption></figure>
+<figure><img src="../shots/v2-c3-1440.jpg" alt="Version 2 chapter three cover with mind map"><figcaption>Chapter three cover, the mind map</figcaption></figure>
+<figure><img src="../shots/v2-11-1440.jpg" alt="Version 2 step 1.1"><figcaption>Step 1.1, guesses sealed in the drawer</figcaption></figure>
+<figure><img src="../shots/v2-114-1440.jpg" alt="Version 2 step 1.14"><figcaption>Step 1.14, sample answers</figcaption></figure>
+<figure><img src="../shots/v2-c6-1440.jpg" alt="Version 2 chapter six cover"><figcaption>Chapter six cover, the cash line</figcaption></figure>
+<figure><img src="../shots/v2-616-1440.jpg" alt="Version 2 money screen"><figcaption>The money screen, three futures</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="two">
+<div class="sheet">
+<h3>Still to do</h3>
+<ul class="list open">
+<li>Build the remaining steps of all eight chapters in this design.</li>
+<li>Run the full writing chain on every line before a client sees it.</li>
+<li>A judged review of the design, which was waived for these drafts.</li>
+<li>Connect the money screen to the sums, so changing a cause redraws the forecast.</li>
+<li>Photographs for the marked spaces, after a credit budget is agreed.</li>
+<li>Replace the video at step 4.4, and fix two long-answer boxes that cut off text.</li>
+</ul>
+</div>
+<div>
+<div class="kick">Next</div>
+<h2>The full build, in the chosen design.</h2>
+<p>The next stage builds every chapter at this standard. Because it is the largest part of the work, it starts with a forecast of time and allowance for your approval.</p>
+<p style="color:var(--mute);font-size:16px">This page and the walkthrough are working drafts, not yet reviewed for clients. Figures on the money screen belong to a sample firm.</p>
+</div>
+</section>
+
+<div class="foot">FlowState Impact. Working draft, not for distribution.</div>
+</div>
+</body>
+</html>

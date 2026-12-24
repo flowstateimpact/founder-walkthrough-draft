@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your business plan, so far</title>
+<!--
+INTENT. For: the founder's business plan and model as far as they have got, kept as a dossier on the table; it finishes as
+the 8-chapter plan plus the 3-page Executive Summary a lender keeps on file. Feel: "this is my firm, written down properly,
+and it is getting real". Next: go back and fill the next chapter; at the end, save the PDF and send it.
+MOTION LANGUAGE: "dealt, not scrolled". Each sheet lands on the table once, settling to its rest angle; nothing loops.
+THE ONE ORANGE DEVICE: a 3px margin rule in the left gutter beside the founder's own words, cover to last page. Nothing else is orange.
+Every word comes from report-lines.json; every figure from sums.js; every key from report-keys.js.
+-->
+<style>
+@font-face{font-family:"Zodiak";src:url(fonts/zodiak-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Zodiak";src:url(fonts/zodiak-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Medium.woff2) format("woff2");font-weight:500}
+:root{--ink:#0B0B0B;--white:#F2F2F0;--dim:rgba(242,242,240,.7);--bone:#E8E2D6;--bone-2:#DED6C7;--bone-3:#C9C0AE;--pen:#1C1915;--pen-2:rgba(28,25,21,.68);
+  --pen-3:rgba(28,25,21,.42);--pen-hair:rgba(28,25,21,.16);--kraft:#CDBEA3;--kraft-2:#BFAE8F;--accent:#E27F22;--m:clamp(16px,3vw,48px);
+  --serif:"Zodiak",Georgia,serif;--sans:"General Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.15,1);--gut:clamp(16px,2.4vw,30px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+/* the table: one light, from the top left */
+body{margin:0;overflow-x:clip;color:var(--white);font:18px/1.55 var(--sans);padding:var(--m) var(--m) 120px;
+  background:radial-gradient(130% 70% at 0% 0%,#22201b 0%,#121110 38%,var(--ink) 70%) fixed,var(--ink)}
+a{color:inherit}
+.head{max-width:1120px;margin:0 auto 70px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head .who{color:var(--dim);font-size:15px;max-width:60ch}
+.head .who b{color:var(--white);font-weight:500}
+.bar{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.bar button{font:500 16px/1 var(--sans);background:var(--bone);color:var(--pen);border:0;border-radius:1px;padding:15px 22px 14px;cursor:pointer;box-shadow:4px 6px 0 rgba(0,0,0,.5)}
+.bar button:hover{background:#fff}
+.bar a{font:500 16px var(--sans);color:var(--dim);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.bar a:hover{color:var(--white)}
+.bar button:focus-visible,.bar a:focus-visible,.sheet a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.stack{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:96px}
+.stack>.sheet{min-width:0;max-width:100%}h3.later{font:500 13px/1.3 var(--sans);letter-spacing:.06em;color:var(--pen-2);margin:34px 0 10px}.sheet svg{max-width:100%;height:auto}
+.fw-plan{display:none!important}
+/* ---- the sheet: bone stock with grain, a lift to the lower right, a page beneath it */
+.sheet{position:relative;background:var(--bone);color:var(--pen);padding:clamp(34px,5vw,72px) clamp(26px,5.4vw,84px) clamp(30px,4vw,56px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+   linear-gradient(105deg,#EEE9DF 0%,var(--bone) 38%,#E2DBCD 100%);
+  box-shadow:1px 1px 0 rgba(255,255,255,.35) inset,22px 30px 60px rgba(0,0,0,.55),4px 6px 10px rgba(0,0,0,.35);
+  transform:rotate(var(--r,0deg));transition:transform .9s var(--ease);font-size:17px}
+.sheet::before{content:"";position:absolute;inset:6px -5px -7px 7px;background:var(--bone-2);z-index:-1;transform:rotate(calc(var(--r,0deg) * -2.4));box-shadow:14px 20px 40px rgba(0,0,0,.45)}
+.sheet.dealt{transform:translateY(48px) rotate(calc(var(--r,0deg) + 1.6deg))}
+/* the file tab: staggered across the stack like an index, kraft card */
+.tab{position:absolute;top:-34px;left:calc(28px + (100% - 250px) * var(--ti,0) / 10);width:194px;height:35px;background:linear-gradient(180deg,#D6C9AF,var(--kraft));
+  color:var(--pen);font:500 13px/35px var(--sans);letter-spacing:.05em;text-align:center;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 22px}
+.tab.tcover{background:linear-gradient(180deg,#2a2620,var(--pen));color:var(--bone)}
+.k{font:500 13px/1.3 var(--sans);letter-spacing:.06em;color:var(--pen-2);margin:0 0 14px}
+h2{font:400 clamp(36px,4.6vw,62px)/1.02 var(--serif);margin:0 0 12px;max-width:18ch;letter-spacing:-.01em}
+.holds{color:var(--pen-2);max-width:56ch;margin:0 0 34px}
+/* ---- THE THREAD: the founder's own words carry one orange rule in the gutter; text never moves */
+.own{position:relative}
+.own::before{content:"";position:absolute;left:calc(-1 * var(--gut));top:.28em;bottom:.28em;width:3px;background:var(--accent)}
+.lead{font:400 clamp(26px,2.9vw,38px)/1.2 var(--serif);max-width:28ch;margin:0 0 42px}
+/* the guess: a hollow ring, in ink, everywhere a guess feeds */
+.gm{display:inline-block;width:.62em;height:.62em;border:1.5px solid var(--pen);border-radius:50%;margin-left:.4em;vertical-align:.02em;flex:none}
+.legend{display:flex;gap:10px;align-items:center;color:var(--pen-2);font-size:14px;margin:0}
+/* ---- the ruled ledger */
+dl.ledger{margin:0;display:grid;grid-template-columns:minmax(170px,250px) minmax(0,1fr);border-top:2px solid var(--pen)}
+dl.ledger>dt,dl.ledger>dd{margin:0;padding:15px 0 14px;border-bottom:1px solid var(--pen-hair)}
+dl.ledger>dt{font-size:14px;letter-spacing:.03em;color:var(--pen-2);padding-right:22px;line-height:1.4}
+dl.ledger>dt .st{display:block;color:var(--pen-3);font-size:12px;margin-top:3px}
+dl.ledger>dd{font:400 21px/1.4 var(--serif)}
+dd ul{margin:0;padding:0;list-style:none}
+dd li{padding:2px 0}
+dd li+li{border-top:1px dotted var(--pen-hair);padding-top:6px;margin-top:4px}
+.nt{display:block;font:400 14px/1.4 var(--sans);color:var(--pen-2)}
+dd.wait{font:400 15px/1.45 var(--sans);color:var(--pen-3)}
+dd.wait::after{content:"";display:block;height:30px;margin-top:6px;background:repeating-linear-gradient(180deg,transparent 0 14px,var(--pen-hair) 14px 15px)}
+/* the sealed envelope */
+.seal{display:flex;gap:14px;align-items:center;font:400 16px/1.35 var(--sans);color:var(--pen-2)}
+.seal svg{flex:none;width:40px;height:40px}
+.seal b{display:block;font-weight:500;color:var(--pen)}
+/* ---- ledgers of figures: tabular, right aligned, double rule under the head */
+table.fig{border-collapse:collapse;width:100%;font:400 15px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+table.fig th,table.fig td{padding:7px 10px 6px;text-align:right;border-bottom:1px solid var(--pen-hair);white-space:nowrap}
+table.fig th:first-child,table.fig td:first-child{text-align:left;padding-left:0;white-space:normal}
+table.fig thead th{font-weight:500;color:var(--pen-2);border-bottom:3px double var(--pen);font-size:13px;letter-spacing:.04em}
+table.fig tr.strong td{font-weight:500;border-top:1px solid var(--pen)}
+.tw{overflow-x:auto;max-width:100%}
+/* ---- figures */
+figure.fg{margin:0 0 44px;padding:26px 0 0;border-top:2px solid var(--pen)}
+figure.fg figcaption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;margin:0 0 14px}
+figure.fg figcaption b{font:400 24px/1.2 var(--serif)}
+figure.fg figcaption span{font-size:13px;color:var(--pen-3);letter-spacing:.03em}
+figure.fg svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--pen)}
+.fg .empty{border:1px dashed var(--pen-3);padding:30px 26px;color:var(--pen-3);font-size:15px;min-height:140px;display:flex;align-items:center;
+  background:repeating-linear-gradient(180deg,transparent 0 27px,var(--pen-hair) 27px 28px)}
+.figs2{display:grid;grid-template-columns:1.15fr 1fr;gap:0 48px}
+.src{font:400 12.5px/1.35 var(--sans);color:var(--pen-3);margin:6px 0 0}
+.src a{color:var(--pen-2)}
+.miss{font:400 14px var(--sans);color:var(--pen-3)}
+/* ---- cover */
+.cover{min-height:min(1120px,140vw);display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover h1{font:400 clamp(54px,9.4vw,138px)/.92 var(--serif);margin:0 0 22px;letter-spacing:-.02em;max-width:11ch}
+.cover h1.unnamed{color:var(--pen-3)}
+.cover .ttl{font:400 clamp(22px,2.4vw,30px)/1.2 var(--serif);margin:0 0 6px}
+.cover .lede{color:var(--pen-2);max-width:54ch;margin:14px 0 0}
+.stamp{position:absolute;right:clamp(22px,5vw,80px);top:clamp(40px,5vw,78px);transform:rotate(-5deg);border:3px double var(--pen);padding:10px 16px 8px;
+  font:500 14px/1.25 var(--sans);letter-spacing:.08em;color:var(--pen);opacity:.82;text-align:center;mix-blend-mode:multiply}
+.stamp small{display:block;font-size:11px;letter-spacing:.06em;color:var(--pen-2)}
+.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 0 10px;max-width:520px}
+.prog i{height:9px;border:1.5px solid var(--pen)}
+.prog i.done{background:var(--pen)}
+.prog i.progress{background:linear-gradient(90deg,var(--pen) 50%,transparent 50%)}
+.prog i.ahead{border-color:var(--pen-3)}
+.contents{border-top:2px solid var(--pen);margin:0}
+.ct{display:grid;grid-template-columns:150px 1fr 130px;gap:18px;align-items:baseline;padding:13px 0 12px;border-bottom:1px solid var(--pen-hair);text-decoration:none;position:relative}
+.ct .n{font-size:14px;color:var(--pen-2);letter-spacing:.03em}
+.ct .t{font:400 23px/1.2 var(--serif)}
+.ct .s{font-size:14px;color:var(--pen-2);display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ct.ahead .t{color:var(--pen-3)}
+.ct:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--pen);display:inline-block;flex:none}
+.dot.done{background:var(--pen)}.dot.progress{background:linear-gradient(90deg,var(--pen) 50%,transparent 50%)}.dot.ahead{border-color:var(--pen-3)}
+.here{position:absolute;left:auto;right:150px;top:16px;font:500 13px/1.3 var(--sans);color:var(--pen);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.here svg{width:22px;height:10px}
+/* ---- chapter placeholder page: the plan waiting to be written */
+.waitlist{columns:2;column-gap:48px;margin:0;padding:0;list-style:none;border-top:2px solid var(--pen-3)}
+.waitlist li{break-inside:avoid;padding:12px 0 22px;font-size:14px;color:var(--pen-3);background:linear-gradient(transparent calc(100% - 9px),var(--pen-hair) calc(100% - 9px),var(--pen-hair) calc(100% - 8px),transparent calc(100% - 8px))}
+.sheet.unreached{background-image:none;background:#DCD5C7}
+/* ---- the model on one page: the road along the top, the T-account beneath */
+.road{display:grid;grid-template-columns:1fr 1.25fr 1.5fr 1.2fr;gap:0;position:relative;margin:10px 0 56px;border-top:2px solid var(--pen)}
+.road>div{padding:18px 22px 0 0;position:relative}
+.road>div+div{padding-left:22px;border-left:1px solid var(--pen-hair)}
+.road>div+div::before{content:"";position:absolute;left:-7px;top:-8px;width:12px;height:12px;background:var(--bone);border:2px solid var(--pen);border-radius:50%}
+.road h3,.tacc h3{font:500 13px/1.3 var(--sans);letter-spacing:.06em;color:var(--pen-2);margin:0 0 10px}
+.road .big{font:400 clamp(26px,2.6vw,36px)/1.12 var(--serif)}
+.road p{margin:0 0 8px;font:400 19px/1.35 var(--serif)}
+.road .w{font:400 14px/1.4 var(--sans);color:var(--pen-3)}
+.tacc{display:grid;grid-template-columns:1fr 1fr;border-top:3px double var(--pen)}
+.tacc>div{padding:20px 28px 10px 0}
+.tacc>div+div{border-left:3px double var(--pen);padding:20px 0 10px 28px}
+.bars .b{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--pen-hair);font-size:15px}
+.bars .b i{grid-column:1/-1;height:8px;background:var(--pen);display:block}
+.bars .b i.lt{background:var(--kraft-2)}
+.bars .b span:last-of-type{font-variant-numeric:tabular-nums}
+/* ---- Executive Summary: A4 proportion on screen as in print, sized to the page width */
+.es{padding:0;container-type:inline-size}
+.es .in{padding:7.4cqw 7.6cqw 5.4cqw;font:400 1.46cqw/1.4 var(--sans);aspect-ratio:210/297;display:flex;flex-direction:column}
+.es .eh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--pen);padding-bottom:1.2cqw;margin-bottom:2.4cqw}
+.es .eh b{font:400 3.6cqw/1 var(--serif)}
+.es .eh span{font-size:1.3cqw;color:var(--pen-2);letter-spacing:.05em}
+.es .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2.6cqw 3.6cqw;flex:1;align-content:start}
+.es section{min-width:0}
+.es h4{font:500 1.24cqw/1.2 var(--sans);letter-spacing:.07em;color:var(--pen-2);margin:0 0 .8cqw;padding-top:.9cqw;border-top:1.5px solid var(--pen)}
+.es p{margin:0 0 .6cqw}
+.es .own::before{left:-1.7cqw;width:.36cqw}
+.es .w{color:var(--pen-3)}
+.es .src{font-size:1.12cqw;margin-top:.5cqw}
+.es .nm{font:400 4.6cqw/1 var(--serif);margin:0 0 1cqw}
+.es .tg{font:400 2.1cqw/1.3 var(--serif);max-width:60ch}
+.es table.fig{font-size:1.32cqw}
+.es table.fig th,.es table.fig td{padding:.42cqw .9cqw .32cqw}
+.es table.fig thead th{font-size:1.15cqw}
+.fg .ms{display:grid;grid-template-columns:92px 1fr;gap:14px;border-top:1px solid var(--pen-hair);padding:8px 0;font-size:16px}.fg .ms span:first-child{color:var(--pen-2);font-size:13px;padding-top:2px}
+.es .ms{display:grid;grid-template-columns:6.4cqw 1fr;gap:.2cqw 1cqw;border-top:1px solid var(--pen-hair);padding:.32cqw 0;font-size:1.3cqw;line-height:1.3}
+.es .col{grid-column:1 / 7;display:flex;flex-direction:column;gap:2.6cqw;min-width:0}
+.es .ms span:first-child{color:var(--pen-2);font-size:1.2cqw}
+.es .fdr{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.es .fdr b{display:block;font:400 1.8cqw/1.2 var(--serif)}
+.es .kv{display:grid;grid-template-columns:auto 1fr;gap:.3cqw 1.6cqw;border-top:1px solid var(--pen-hair)}
+.es .kv>*{padding:.4cqw 0;border-bottom:1px solid var(--pen-hair)}
+.es .kv dt{color:var(--pen-2)}
+.es .kv dd{margin:0}
+.es .ef{display:flex;justify-content:space-between;font-size:1.1cqw;color:var(--pen-3);border-top:1px solid var(--pen-hair);padding-top:1cqw;margin-top:1.6cqw}
+.es svg text{font-size:13px}
+/* ---- the next thirty days */
+.days{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin:0 0 30px;max-width:760px}
+.days i{height:30px;border-bottom:1px solid var(--pen-3);position:relative}
+.days i.on::after{content:"";position:absolute;left:50%;bottom:6px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--pen)}
+.days i.wk{border-bottom:2px solid var(--pen)}
+.cal{display:grid;grid-template-columns:200px 1fr;border-top:2px solid var(--pen)}
+.cal>*{padding:16px 0 15px;border-bottom:1px solid var(--pen-hair);margin:0}
+.cal dt{font:400 22px/1.3 var(--serif)}
+.cal dd{font:400 21px/1.4 var(--serif)}
+.foot{max-width:1120px;margin:56px auto 0;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sh-foot{display:flex;justify-content:space-between;gap:20px;margin-top:44px;padding-top:14px;border-top:1px solid var(--pen-hair);font-size:12.5px;color:var(--pen-3);letter-spacing:.03em}
+.note{max-width:1120px;margin:0 auto 40px;color:var(--dim);font-size:16px}
+.refuse{max-width:720px;margin:12vh auto 0;font:400 clamp(26px,3vw,38px)/1.25 var(--serif);color:var(--white)}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}.sheet.dealt{transform:rotate(var(--r,0deg))}}
+.still .sheet{transition:none}
+@media (max-width:860px){
+  .figs2{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr 1fr}.road>div:nth-child(3){border-left:0;padding-left:0}.road>div:nth-child(3)::before{display:none}
+  .road>div{padding-bottom:24px}
+  .tacc{grid-template-columns:1fr}.tacc>div+div{border-left:0;border-top:3px double var(--pen);padding-left:0}
+}
+@media screen and (max-width:760px){
+  body{font-size:16px;padding-top:28px}
+  .stack{gap:76px}
+  .sheet{font-size:16px;--gut:12px;transform:rotate(calc(var(--r,0deg) * .35))}
+  figure.fg{overflow-x:auto;-webkit-overflow-scrolling:touch}figure.fg svg{min-width:600px;max-width:none}
+  .tab{width:150px;font-size:12px;left:calc(14px + (100% - 180px) * var(--ti,0) / 10)}
+  dl.ledger{grid-template-columns:minmax(0,1fr)}dl.ledger>dt{border-bottom:0;padding-bottom:2px}dl.ledger>dd{padding-top:2px;font-size:19px}
+  .ct{grid-template-columns:1fr auto;gap:2px 12px}.ct .n{grid-column:1/-1}.ct .t{font-size:20px}
+  .here{position:static;grid-column:1/-1;order:-1}
+  .stamp{position:relative;right:auto;top:auto;display:inline-block;margin:0 0 22px}
+  .waitlist{columns:1}
+  .cal{grid-template-columns:1fr}.cal dt{border-bottom:0;padding-bottom:0}
+  .es .in{aspect-ratio:auto;padding:30px 22px;font-size:15px}
+  .es .grid{display:block}.es section{margin-bottom:22px}.es .col{display:block}
+  .es h4{font-size:12px;padding-top:8px;margin-bottom:8px}
+  .es .eh b{font-size:26px}.es .eh span{font-size:12px}
+  .es .nm{font-size:38px}.es .tg{font-size:19px}
+  .es .own::before{left:-12px;width:3px}
+  .es table.fig{font-size:13px}.es table.fig th,.es table.fig td{padding:6px 7px}.es table.fig thead th{font-size:11px}
+  .es .src,.es .ef{font-size:11.5px}.es .ms{grid-template-columns:70px 1fr;font-size:14px}.es .ms span:first-child{font-size:12px}
+  .es .fdr{grid-template-columns:1fr}.es .fdr b{font-size:19px}
+  .es .kv>*{padding:5px 0}
+}
+/* ---- print: A4, a new page per chapter, placeholders as light lines, the summary on exactly three pages */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;padding:0;font-size:10.5pt}
+  .head,.foot,.note,.fw-who,.fw-veil,.fw-plan{display:none!important}
+  .stack{display:block;max-width:none}
+  .sheet{box-shadow:none;transform:none!important;background:#fff;break-before:page;padding:16mm 17mm 14mm 20mm;font-size:10.5pt;--gut:6mm}
+  .sheet:first-child{break-before:auto}
+  .sheet::before,.tab{display:none}
+  .sheet.unreached{background:#fff}
+  h2{font-size:28pt}.lead{font-size:17pt}
+  dl.ledger>dd{font-size:12pt}dl.ledger>dt{font-size:9pt}
+  dd.wait{font-size:0;color:transparent}dd.wait::after{height:14px;margin:0}
+  .cover{min-height:0;gap:18px}.cover h1{font-size:54pt}.cover .ct{padding:7px 0 6px}.cover .ct .t{font-size:15pt}
+  .sheet{box-shadow:none!important}.stamp{position:static;display:inline-block;margin-top:10px;justify-self:start;width:auto}
+  .cover .stamp{position:absolute;right:17mm;top:11mm;margin:0}
+  .tw{overflow:visible}table{width:100%}td,th{overflow-wrap:anywhere}
+  .src.steps,figcaption .steps,dt .st,.screen-only{display:none!important}
+  #model{font-size:9.5pt}#model h2{font-size:22pt}#model figure.fg,#model .tacc{break-inside:avoid}
+  .es{padding:0;width:210mm;height:297mm;overflow:hidden}
+  .es .in{height:297mm;aspect-ratio:auto}
+  figure.fg,tr,.ms,.ct{break-inside:avoid}
+  .waitlist li{color:transparent;font-size:8pt}
+  a{text-decoration:none}
+  .sheet .src a{text-decoration:underline}
+}
+
+/* ---- ROUND 3 (the taste director's veto, 16 Dec 2026) */
+h1,h2,h3,h4,.ct .t,figcaption b,.lead,.es .eh b,.qs li,.folder .label p{text-wrap:balance}
+/* the thread in two-column ledgers: one mark in the sheet's left margin beside the founder's sentence, never between label and value */
+.o{position:relative}
+.o::before{content:"";position:absolute;left:calc(-1 * var(--gut));top:.28em;bottom:.28em;width:3px;background:var(--accent)}
+dl.ledger>dt.o::before{top:17px;bottom:16px}.cal>dt.o::before{top:19px;bottom:18px}
+dl.ledger>dd.own::before,.cal>dd.own::before{display:none}
+.road{--gut:11px}
+.es .o::before{left:-1.7cqw;width:.36cqw}.es .fdr .own::before{left:-1cqw}
+/* Executive Summary page 1: the key figures, a ruled band a lender reads in five seconds */
+.es .bandw{grid-column:1 / -1}
+.es .band{display:grid;grid-template-columns:1.05fr .9fr 1.05fr 1.4fr;margin:0;border-top:3px double var(--pen);border-bottom:1.5px solid var(--pen)}
+.es .band>div{padding:.8cqw 1.4cqw .8cqw 0;min-width:0}
+.es .band>div+div{padding-left:1.6cqw;border-left:1px solid var(--pen-hair)}
+.es .band dt{font:500 1.1cqw/1.25 var(--sans);letter-spacing:.07em;color:var(--pen-2);margin:0 0 .9cqw}
+.es .band dd{margin:0;font:400 2.4cqw/1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.es .band dd small{display:block;font:400 1.12cqw/1.3 var(--sans);color:var(--pen-3);margin-top:.7cqw;white-space:normal}
+.es .band .rv dd{font-size:1.4cqw}
+.es .band .rv dd span{display:flex;justify-content:space-between;align-items:baseline;gap:1cqw;padding:.25cqw 0;border-bottom:1px solid var(--pen-hair)}
+.es .band .rv dd span:last-child{border-bottom:0}
+.es .band .rv i{font:400 1.12cqw/1 var(--sans);font-style:normal;color:var(--pen-2)}
+/* page 1 carries the band, so it trades air for room: tighter rows and leading, same type sizes for headings and figures */
+#summary .in{padding-top:5.8cqw;padding-bottom:4.4cqw;line-height:1.33}
+#summary .eh{margin-bottom:1.6cqw}
+#summary .grid{row-gap:1.5cqw}
+#summary .band>div{padding-top:.55cqw;padding-bottom:.55cqw}
+#summary .band dt{margin-bottom:.5cqw}
+#summary p{margin-bottom:.4cqw}
+/* the signed-in line rides above this page's own link bar, never on it */
+body .fw-who{position:absolute;top:12px;font-size:13px}
+@media print{body .fw-who{display:none}}
+/* Executive Summary page 2: when the founder's words leave room, the three charts take it (set by fitRoom after layout) */
+.es .grid.roomy>section{grid-column:1 / 5!important}.es .grid.roomy>section.esf{grid-column:5 / -1!important}
+.es .grid.roomy-s>section{grid-column:1 / 6!important}.es .grid.roomy-s>section.esf{grid-column:6 / -1!important}
+dd.skipped b{font-weight:500;color:var(--pen)}
+@media print{dd.wait.skipped{font-size:10pt;color:var(--pen-2)}dd.wait.skipped::after{display:none}}
+/* a chapter not reached: its own figure as a faint pencil sketch, and the three questions it will answer */
+.wait-pg{display:grid;grid-template-columns:1.15fr 1fr;gap:0 56px;align-items:start;border-top:2px solid var(--pen-3);padding-top:28px;margin-top:8px}
+.sk{margin:0}.sk figcaption{font:400 22px/1.2 var(--serif);color:var(--pen-3);margin:0 0 16px}
+.sk svg{display:block;width:100%;height:auto}
+.qs-k{font:500 13px/1.3 var(--sans);letter-spacing:.06em;color:var(--pen-2);margin:0 0 4px}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{font:400 clamp(22px,2.2vw,29px)/1.24 var(--serif);color:var(--pen);padding:18px 0 38px;border-bottom:1px solid var(--pen-hair)}
+/* the refused page: a closed kraft folder, tied shut */
+.refused{width:100%;max-width:760px;margin:7vh auto 0;display:grid;justify-items:center;gap:52px}
+.folder{position:relative;width:min(660px,100%);aspect-ratio:1.42;transform:rotate(-1.4deg);filter:drop-shadow(24px 32px 34px rgba(0,0,0,.55)) drop-shadow(3px 5px 5px rgba(0,0,0,.35))}
+.folder .back{position:absolute;inset:0;background:linear-gradient(180deg,#C2B192,#B2A080);clip-path:polygon(0 8%,3% 8%,5.4% 0,33% 0,35.4% 8%,100% 8%,100% 100%,0 100%)}
+.folder .back span{position:absolute;left:8%;top:1.6%;font:500 12px/1.2 var(--sans);letter-spacing:.06em;color:rgba(28,25,21,.62)}
+.folder .front{position:absolute;left:0;right:0;bottom:0;top:11%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(104deg,#DCCFB4 0%,var(--kraft) 46%,#C0AF90 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.08),0 -3px 6px rgba(0,0,0,.18)}
+.folder .label{position:absolute;left:8%;top:16%;width:60%;background:var(--bone);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");padding:clamp(16px,2.6vw,26px) clamp(16px,2.8vw,30px);transform:rotate(.7deg);
+  box-shadow:1px 2px 0 rgba(28,25,21,.14),0 0 0 1px rgba(28,25,21,.06)}
+.folder .label p{font:400 clamp(18px,2.3vw,27px)/1.3 var(--serif);color:var(--pen);margin:0}
+.folder .tie{position:absolute;right:5%;top:30%;width:15%;height:auto;overflow:visible}
+.rf-go{font:500 16px/1 var(--sans);background:var(--bone);color:var(--pen);border:0;border-radius:1px;padding:15px 22px 14px;cursor:pointer;box-shadow:4px 6px 0 rgba(0,0,0,.5)}
+.rf-go:hover{background:#fff}.rf-go:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+@media (max-width:860px){.wait-pg{grid-template-columns:1fr;gap:30px}}
+@media screen and (max-width:760px){
+  dl.ledger>dt.o::before{display:none}
+  dl.ledger>dd.own::before,.cal>dd.own::before{display:block}
+  .tab{width:168px;padding:0 14px;left:calc(14px + (100% - 196px) * var(--ti,0) / 10)}
+  .es .o::before,.es .fdr .own::before{left:-12px;width:3px}
+  .es .band{grid-template-columns:1fr 1fr}.es .band>div{padding:12px 12px 14px 0}.es .band>div+div{padding-left:12px}
+  .es .band>div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--pen-hair)}.es .band>div:nth-child(4){border-top:1px solid var(--pen-hair)}
+  .es .band dt{font-size:11px;margin-bottom:8px}.es .band dd{font-size:clamp(19px,5.8vw,27px)}.es .band dd small{font-size:12px;margin-top:6px}
+  .es .band .rv dd{font-size:16px}.es .band .rv i{font-size:11px}
+  .sk figcaption{font-size:19px}.qs li{padding:14px 0 30px}
+  .folder{aspect-ratio:1.05}.folder .label{width:78%;top:15%}.folder .tie{width:20%;top:58%;right:6%}
+  .refused{margin-top:4vh;gap:40px}
+}
+@media print{.wait-pg{break-inside:avoid}.qs li{font-size:15pt}}
+</style>
+<script src="report-lines.js"></script>
+<script src="report-keys.js"></script>
+<script src="sums.js"></script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="connect.js"></script>
+</head>
+<body>
+<header class="head">
+  <div class="who" id="who"></div>
+  <div class="bar"><button type="button" id="print"></button><a href="./" id="back"></a></div>
+</header>
+<p class="note" id="note" hidden></p>
+<main class="stack" id="stack"></main>
+<div class="foot" id="foot"></div>
+<script>
+(async () => {
+  const L = window.FWReportLines, K = window.FWKeys, M = window.FWSums, P = L.page, FW = L.figure_words;
+  const code = v => (L.codes && typeof v === 'string' && L.codes[v]) || v;
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('still')) document.documentElement.classList.add('still');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fill = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ''));
+  const $ = id => document.getElementById(id);
+  $('print').textContent = P.save_pdf; $('back').textContent = P.back_to_walkthrough;
+  $('print').addEventListener('click', () => window.print());
+
+  // ---------------------------------------------------------------- the bundle: own device, a team view, or a test bundle
+  async function load() {
+    const dev = Q.get('bundle');
+    if (dev === 'full' || dev === 'limits') { try { return { b: await (await fetch('test-' + dev + '-bundle.json')).json() }; } catch (e) {} }
+    const u = Q.get('u');
+    if (u) {
+      $('who').textContent = P.loading;
+      if (!window.FWSync) return { refused: true };
+      const me = await FWSync.session();
+      if (!me) return { refused: true };
+      if (me.id !== u && !(await FWSync.amTeam())) return { refused: true };
+      const row = await FWSync.pullFor(u);
+      if (!row) return { notFound: true };
+      return { b: row.state || {}, viewing: row.email, mine: me.id === u };
+    }
+    let b = {}; try { b = JSON.parse(localStorage.getItem('fw.design02') || '{}'); } catch (e) {}
+    return { b };
+  }
+  const D = await load();
+  if (D.refused || D.notFound) {
+    $('who').textContent = ''; $('print').hidden = true;
+    if (D.notFound) { $('stack').innerHTML = '<p class="refuse">' + esc(P.not_found) + '</p>'; return; }
+    const TIE = '<svg class="tie" viewBox="0 0 90 190" aria-hidden="true"><path d="M45 40C82 62 82 128 45 150C8 128 8 62 45 40" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2.6" transform="translate(2 3)"/>' +
+      '<path d="M45 40C82 62 82 128 45 150C8 128 8 62 45 40M45 150C58 168 40 178 54 196" fill="none" stroke="#EDE6D7" stroke-width="2.2" stroke-linecap="round"/>' +
+      [40, 150].map(y => '<circle cx="45" cy="' + y + '" r="19" fill="#B7A582" stroke="rgba(28,25,21,.38)" stroke-width="1.2"/><circle cx="45" cy="' + y + '" r="4" fill="#8E7D5E"/>').join('') + '</svg>';
+    $('stack').innerHTML = '<div class="refused"><div class="folder"><div class="back"><span>' + esc(P.tab_cover) + '</span></div><div class="front">' +
+      '<div class="label"><p>' + esc(P.refused) + '</p></div>' + TIE + '</div></div><button type="button" class="rf-go" id="rf-go">' + esc(P.sign_in) + '</button></div>';
+    $('rf-go').addEventListener('click', () => { if (window.FWSignIn) window.FWSignIn(); else location.href = './'; });
+    return;
+  }
+  const b = D.b || {};
+  if (D.viewing && !D.mine) $('who').innerHTML = '<b>' + esc(fill(P.viewing, { email: D.viewing })) + '</b><br>' + esc(P.viewing_readonly);
+  else $('who').textContent = P.title;
+
+  // ---------------------------------------------------------------- helpers over the key bridge and the sums engine
+  const get = k => K.get(b, k), has = k => K.has(b, k), sealed = k => K.isSealed(b, k), guess = k => K.isGuess(b, k);
+  const label = k => L.labels['k.' + k] || k;
+  const GM = '<i class="gm" title="' + esc(P.guess_mark) + '" aria-label="' + esc(P.guess_mark) + '"></i>';
+  const gm = (...ks) => (ks.some(k => has(k) && guess(k)) ? GM : '');
+  const num = v => (v === '' || v == null || isNaN(+v) ? null : +v);
+  const cur = () => get('currency') || '';
+  const sgn = (t, mode) => (/^-\d/.test(t) ? (mode === 'b' ? '(' + t.slice(1) + ')' : '\u2212' + t.slice(1)) : t);
+  const DS = (v, kind, mode = 't') => sgn(M.display(v, kind), mode);   // every figure on the page passes here
+  const money = (v, mode = 'b') => (num(v) == null ? P.dash : (cur() ? esc(cur()) + ' ' : '') + DS(num(v), 'money', mode));
+  const plain = v => (num(v) == null ? P.dash : DS(num(v), Number.isInteger(num(v)) ? 'units' : 'ratio', 'b'));
+  const pct = v => (num(v) == null ? P.dash : DS(num(v), 'pct', 'b'));
+  const dfmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const date = s => { const d = new Date(String(s) + (String(s).length === 7 ? '-01' : '') + 'T12:00:00'); return isNaN(d) ? esc(s) : dfmt.format(d); };
+  const today = dfmt.format(new Date());
+  const version = has('plan_version') ? get('plan_version') : '';
+  const stampText = version ? fill(P.stamp, { version: esc(version), date: today }) : fill(P.stamp_unversioned, { date: today });
+  const nt = s => (s == null || s === '' ? '' : '<span class="nt">' + esc(s) + '</span>');
+  const ul = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  const SAMPLE_SIZE = { shops: 38000, kitchens: 9000, home: 180000, canteens: 2400, grocers: 1600, caterers: 5200 }; // the 1.14 sample groups (app.js)
+  const segs = () => get('segments') || Object.keys(L.groups).map(id => ({ id, name: L.groups[id], size: SAMPLE_SIZE[id] }));
+  const segName = id => ((segs().find(s => s.id === id) || {}).name) || L.groups[id] || id;
+  const builtLink = st => st === 'F' ? esc(P.step_finale) : (K.BUILT.includes(st) ? '<a href="./#' + esc(st) + '">' + esc(st) + '</a>' : esc(st));
+  const srcLine = steps => { const u = [...new Set(steps)]; if (!u.length) return ''; return '<p class="src steps">' + fill(u.length > 1 ? P.from_steps : P.from_step, { steps: u.map(builtLink).join(', ') }) + '</p>'; };
+  const SEAL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 17l6 5 6-5M14 17h12v8H14z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  const sealBox = k => '<div class="seal">' + SEAL + '<span><b>' + esc(fill(P.sealed, { n: K.BY[k].sealChapter })) + '</b>' + esc(fill(P.sealed_note, { n: K.BY[k].sealChapter })) + '</span></div>';
+  const tbl = (head, rows, cls) => '<div class="tw"><table class="fig ' + (cls || '') + '"><thead><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  const yrs = [1, 2, 3].map(n => esc(fill(P.years, { n })));
+  const byYear = o => tbl([''].concat(yrs), Object.keys(o).map(n => [esc(n)].concat((o[n] || []).map(v => money(v)))));
+
+  // figures computed by the engine, never on the page
+  const cac = () => { const f = M.funnel(num(get('visitors')), num(get('lead_rate')), num(get('close_rate')), num(get('marketing_spend'))); return f.cac; };
+  const ltv = () => M.ltv_cac(num(get('price')), num(get('unit_cost_rough')), num(get('orders_per_month')), num(get('months_kept')), cac());
+  const MISS = { tax_rate: 'tax_rate', tax_pay_lag_months: 'tax_pay_lag', customer_days: 'payment_days', supplier_days: 'payment_days', customer_credit_share: 'payment_days',
+    supplier_credit_share: 'payment_days', stock_share: 'stock_share', stock_months: 'stock_share', first_sale_month: 'first_sale_month', start_month: 'start_month',
+    direct_fixed_monthly: 'direct_fixed_costs', opening: 'opening_balance' };
+  const FC = {};
+  function fc(cause) {
+    if (FC[cause]) return FC[cause];
+    let r;
+    const tf = K.toForecast(b, cause);
+    if (!tf) r = { incomplete: ['forecast_lines', 'units', 'prices', 'unit_costs'].filter(k => !has(k)) };
+    else {
+      try { r = M.forecast(tf.cause ? M.applyCause(tf.input, tf.cause) : tf.input); } catch (e) { r = { incomplete: ['scenarios'] }; }
+      if (r.incomplete) r.incomplete = [...new Set(r.incomplete.map(m => MISS[m] || (/^loans/.test(m) ? 'funding' : m)))];
+    }
+    return (FC[cause] = r);
+  }
+  const missLine = r => '<p class="miss">' + esc(fill(P.missing, { what: r.incomplete.map(label).join(', ') })) + '</p>';
+  const fcGuess = () => gm('units', 'prices', 'unit_costs', 'payroll', 'overheads', 'tax_rate', 'payment_days', 'stock_share', 'direct_fixed_costs');
+
+  // ---------------------------------------------------------------- one formatter per answer shape; generic beneath
+  function generic(v) {
+    if (v == null) return '';
+    if (Array.isArray(v)) return ul(v.map(generic));
+    if (typeof v === 'object') {
+      if ('date' in v && 'what' in v) return esc(v.what) + nt(date(v.date));
+      return ul(Object.keys(v).filter(k => typeof v[k] !== 'boolean').map(k => esc(v[k]) + nt(k)));
+    }
+    if (typeof v === 'number') return plain(v);
+    return esc(v);
+  }
+  const FMT = {
+    bet_price: v => money(v) + (get('bet_unit') ? ' ' + esc(fill(P.per_unit, { unit: get('bet_unit') })) : ''),
+    bet_customers: v => plain(v), sales_last_year: v => money(v), customers_now: v => plain(v),
+    proof: v => esc(v.text) + nt(v.source), roots: v => ul(v.map(r => esc(r.root) + nt((r.whys || []).join(', ')))),
+    chosen_roots: v => ul(v.map(i => esc(((get('roots') || [])[i] || {}).root || i))), offers: v => ul(v.map(o => esc(o.name) + nt(o.type))),
+    segments: v => ul(v.map(s => esc(s.name) + nt([s.who, s.size != null ? plain(s.size) : ''].filter(Boolean).join(', ')))),
+    pains: v => ul(v.map(p => esc(p.pain) + nt(segName(p.segment)))), current_alternatives: v => ul(v.map(a => esc(a.uses) + nt(a.pain))),
+    market_source: v => esc(v.source) + nt(v.how), chosen_segments: v => ul(v.map(id => esc(segName(id)))),
+    segment_reason: v => ul(Object.keys(v).map(id => esc(v[id]) + nt(segName(id)))),
+    scale_words: v => ul(Object.keys(v).map(a => esc(a) + nt((v[a] || []).join(', ')))), rivals: v => ul(v.map(r => esc(r.name) + nt(code(r.kind)))),
+    work_split: v => ul(v.map(w => esc(w.task) + nt(code(w.how)))), resources: v => ul(v.map(r => esc(r.brings) + nt(r.who))),
+    exchange: v => ul(v.map(r => esc(r.who) + nt([r.get, r.give].join(', ')))), chains: v => ul(v.map(c => esc((c.steps || []).join(' → ')) + nt(segName(c.segment)))),
+    launch_chains: v => ul(v.map(i => esc((((get('chains') || [])[i] || {}).steps || []).join(' → ')))),
+    model_notes: v => ul(Object.keys(v).map(m => esc(v[m]) + nt(m))), activities: v => ul(v.map(a => esc(a.name) + nt(a.hours + ', ' + a.stage))),
+    visitors: v => plain(v), lead_rate: v => pct(v), close_rate: v => pct(v), marketing_spend: v => money(v), founder_sales_hours: v => plain(v),
+    cac: () => money(cac()), price_position: v => pct(v), unit_cost_rough: v => money(v), price_trial: v => money(v), price: v => money(v),
+    ltv: () => money(ltv().ltv), ltv_cac: () => { const r = ltv(); return plain(r.ratio == null ? null : +M.display(r.ratio, 'ratio')) + nt(M.dial_band(r.ratio)); },
+    units_per_bet_unit: v => plain(v), number_mode: v => esc(code(v)), orders_per_month: v => plain(v), months_kept: v => plain(v),
+    units: v => tbl([''].concat(yrs), Object.keys(v).map(n => [esc(n)].concat(v[n].map(plain)))), prices: byYear, unit_costs: byYear,
+    direct_fixed_costs: v => money(v), return_rate: v => pct(v), tax_rate: v => pct(v), min_turnover_tax: v => pct(v), tax_pay_lag: v => plain(v),
+    start_month: v => esc(fill(P.month, { m: v })), first_sale_month: v => esc(fill(P.month, { m: v })),
+    forecast_lines: v => ul(v.map(l => esc(l.name) + nt(fill(P.month, { m: l.start_month })))),
+    founders: v => ul(v.map(f => esc(f.name) + nt(f.background))),
+    overheads: v => tbl(['', '', ''], v.map(o => [esc(o.item), esc(o.every), money(o.amount)])),
+    funding: v => tbl(['', '', ''], (v.loans || []).map(l => [esc(l.name), money(l.amount), esc(fill(P.month, { m: l.month }))])
+      .concat((v.equity_in || []).map(e => [esc(e.source), money(e.amount), esc(fill(P.month, { m: e.month }))]))),
+    payment_days: v => tbl(['', ''], Object.keys(v).map(k => [esc(code(k).replace(/_/g, ' ')), /share/.test(k) ? pct(v[k]) : plain(v[k])])),
+    equipment: v => tbl(['', '', ''], v.map(e => [esc(e.item), money(e.cost), esc(fill(P.month, { m: e.month }))])), intangibles: v => FMT.equipment(v),
+    stock_share: v => pct(v.share) + nt(plain(v.months)), owner_drawings: v => tbl(yrs, [v.map(money)]),
+    opening_balance: v => tbl(['', ''], Object.keys(v).map(k => [esc(code(k).replace(/_/g, ' ')), /life/.test(k) ? plain(v[k]) : money(v[k])])),
+    scenarios: v => ul(['hard', 'likely', 'bright'].filter(k => v[k]).map(k => esc(v[k]) + nt(L.futures[k]))),
+    break_even: () => { const r = fc('likely'); return r.incomplete ? missLine(r) : ul(['hard', 'likely', 'bright'].map(c => { const x = fc(c); return (x.incomplete ? P.dash : x.break_even_month == null ? esc(FW.no_break_even) : esc(fill(P.month, { m: x.break_even_month }))) + nt(L.futures[c]); })); },
+    system_roles: v => ul(v.map(r => esc(r.who) + nt(r.role))), system_ties: v => ul(v.map(t => esc(t.from + ' → ' + t.to) + nt(t.tie))),
+    beneficiaries: v => ul(v.map(x => esc(x.who) + nt(x.effect))), un_goals: v => ul(v.map(g => esc(g.number + ', ' + g.name))),
+    theory: v => esc(['activities', 'outputs', 'outcomes', 'impact'].map(k => v[k]).filter(Boolean).join(' → ')),
+    outcomes: v => ul(v.map(o => esc(o.text) + nt(o.when))), indicators: v => tbl(['', '', ''], v.map(i => [esc(i.measure), plain(i.now), plain(i.year3)])),
+    futures: v => ul(v.map(f => esc(f.name) + nt(f.story))), kpis: v => tbl(['', '', ''], v.map(k => [esc(k.name), plain(k.now), plain(k.target)])),
+    milestones: v => ul(v.slice().sort((a, c) => a.month - c.month).map(m => esc(m.text) + nt(fill(P.month, { m: m.month })))),
+    risks: v => tbl((L.risk_cols || ['', '', '', '']).map(esc), v.map(r => [esc(r.risk), plain(r.likely), plain(r.harm), esc(r.answer)])),
+    dream_team: v => ul(v.map(d => esc(d.role) + nt(d.when))), plan_start: v => esc(date(v)),
+    okr_1: v => esc(v.objective) + ul((v.results || []).map(esc)), return_dates: v => ul(v.map(d => esc(d.what) + nt(date(d.date))))
+  };
+  FMT.okr_2 = FMT.okr_1; FMT.okr_3 = FMT.okr_1;
+  FMT.trading_status = v => esc(P.trading[+v === 1 ? 1 : 0]);
+  FMT.rival_prices = v => tbl(['', '', ''], v.map(r => [esc(r.rival), money(r.listed), r.after == null ? P.dash : money(r.after)]));
+  FMT.payroll = v => tbl(['', '', ''], v.map(p => [esc(p.role), esc(fill(P.month, { m: p.start })), money(p.yearly)]));
+  FMT.funnel_fix = v => (L.labels['k.' + v] ? esc(L.labels['k.' + v]) : generic(v));
+  const show = (k, v) => (FMT[k] ? FMT[k](v) : generic(v));
+
+  // ---------------------------------------------------------------- the figures, drawn from the answers and the engine
+  const W = (w, h, body, label) => '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">' + body + '</svg>';
+  const tx = (x, y, s, o = {}) => '<text x="' + x + '" y="' + y + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + ' font-size="' + (o.s || 13) + '"' + (o.c ? ' fill="' + o.c + '"' : '') + (o.w ? ' font-weight="' + o.w + '"' : '') + '>' + esc(s) + '</text>';
+  const PEN = '#1C1915', PEN2 = 'rgba(28,25,21,.62)', PEN3 = 'rgba(28,25,21,.36)', HAIR = 'rgba(28,25,21,.16)', KR = '#BFAE8F';
+  const blankLine = k => { const c = (K.BY[k] || {}).chapter; return c && states[c - 1] === 'done' ? P.left_blank : (L.placeholders['k.' + k] || ''); };
+  const figBox = (name, body, key, steps, extra) => '<figure class="fg" id="fig-' + name + '"><figcaption><b>' + esc(L.figures[name]) + (extra || '') + '</b><span class="steps">' + srcLine(steps).replace(/<\/?p[^>]*>/g, '') + '</span></figcaption>' +
+    (body || '<div class="empty">' + esc(blankLine(key)) + '</div>') + '</figure>';
+
+  function bubbles() {
+    const imp = get('importance') || {}, fed = get('dissatisfaction') || {}, ch = get('chosen_segments') || [];
+    const pts = segs().filter(s => imp[s.id] != null && fed[s.id] != null);
+    if (!pts.length) return figBox('bubbles', '', 'importance', ['1.12', '1.13', '1.14']);
+    const w = 620, h = 400, l = 46, r = 20, t = 18, bt = 44, X = v => l + v / 10 * (w - l - r), Y = v => h - bt - v / 10 * (h - t - bt);
+    const max = Math.max(...pts.map(p => p.size || 1)), g = guess('importance') || guess('dissatisfaction');
+    let s = '<rect x="' + X(5) + '" y="' + Y(10) + '" width="' + (X(10) - X(5)) + '" height="' + (Y(5) - Y(10)) + '" fill="rgba(205,190,163,.38)"/>';
+    s += '<line x1="' + X(5) + '" y1="' + Y(0) + '" x2="' + X(5) + '" y2="' + Y(10) + '" stroke="' + PEN3 + '" stroke-dasharray="3 4"/><line x1="' + X(0) + '" y1="' + Y(5) + '" x2="' + X(10) + '" y2="' + Y(5) + '" stroke="' + PEN3 + '" stroke-dasharray="3 4"/>';
+    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(10) + '" y2="' + Y(0) + '" stroke="' + PEN + '" stroke-width="1.5"/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(10) + '" stroke="' + PEN + '" stroke-width="1.5"/>';
+    s += tx(X(10) - 8, Y(10) + 18, FW.zones.open, { a: 'end', s: 13, w: 500 }) + tx(X(5) - 8, Y(10) + 18, FW.zones.annoyed, { a: 'end', s: 11, c: PEN2 }) + tx(X(10) - 8, Y(0) - 10, FW.zones.served, { a: 'end', s: 11, c: PEN2 }) + tx(X(0) + 8, Y(0) - 10, FW.zones.notworth, { s: 11, c: PEN2 });
+    s += tx((X(0) + X(10)) / 2, h - 8, label('importance'), { a: 'middle', s: 12, c: PEN2 }) + '<text transform="translate(14 ' + (Y(5)) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="' + PEN2 + '">' + esc(label('dissatisfaction')) + '</text>';
+    pts.sort((a, c) => (c.size || 1) - (a.size || 1)).forEach(p => {
+      const rr = 7 + Math.sqrt((p.size || 1) / max) * 38, on = ch.includes(p.id), cx = X(imp[p.id]), cy = Y(fed[p.id]);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr + '" fill="' + (on ? 'rgba(28,25,21,.86)' : 'rgba(232,226,214,.55)') + '" stroke="' + PEN + '" stroke-width="1.5"' + (g && !on ? ' stroke-dasharray="4 3"' : '') + '/>';
+      const right = cx + rr + 8 + 150 < w;
+      s += tx(right ? cx + rr + 8 : cx - rr - 8, cy + 4, p.name, { a: right ? null : 'end', s: 13, w: on ? 500 : 400 });
+    });
+    return figBox('bubbles', W(w, h, s, L.figures.bubbles), 'importance', ['1.12', '1.13', '1.14'], gm('importance', 'dissatisfaction'));
+  }
+  function marketCircles() {
+    const m = get('market_size');
+    if (!m) return figBox('market_circles', '', 'market_size', ['1.9']);
+    const r = M.market_money(num(m.fit), num(m.reach), num(m.choose), num(m.price), num(m.units_per_month));
+    if (r.error) return figBox('market_circles', '<p class="miss">' + esc(fill(P.missing, { what: label('market_size') })) + '</p>', 'market_size', ['1.9']);
+    const w = 560, h = 300, R = 132, base = h - 14, cx = 150, g = guess('market_size');
+    const rs = [R, R * Math.sqrt(m.reach / m.fit), R * Math.sqrt(m.choose / m.fit)];
+    const fills = ['rgba(232,226,214,.4)', 'rgba(205,190,163,.55)', 'rgba(28,25,21,.86)'], names = [FW.fit, FW.reach, FW.choose], vals = [m.fit, m.reach, m.choose];
+    let s = '';
+    rs.forEach((rr, i) => { s += '<circle cx="' + cx + '" cy="' + (base - rr) + '" r="' + rr + '" fill="' + fills[i] + '" stroke="' + PEN + '" stroke-width="1.5"' + (g ? ' stroke-dasharray="5 3"' : '') + '/>'; });
+    rs.forEach((rr, i) => {
+      const y = base - 2 * rr + 14 + (i === 2 ? rr - 14 : 0), x2 = 330;
+      s += '<line x1="' + (cx + (i === 2 ? rr : 0)) + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + PEN2 + '"/>' +
+        tx(x2 + 8, y - 2, names[i], { s: 12, c: PEN2 }) + tx(x2 + 8, y + 18, plain(vals[i]), { s: 20, w: 500 });
+    });
+    if (r.money_per_year != null) s += tx(338, base - 2, fill(FW.per_year, { money: (cur() ? cur() + ' ' : '') + DS(r.money_per_year, 'money') }), { s: 14, w: 500 });
+    return figBox('market_circles', W(w, h, s, L.figures.market_circles), 'market_size', ['1.9'], gm('market_size'));
+  }
+  function canvas() {
+    const at = get('attributes'), rk = get('rankings');
+    if (!at || !rk) return figBox('strategy_canvas', '', 'rankings', ['2.4', '2.7', '2.8']);
+    const names = Object.keys(rk), w = 640, h = 300, l = 34, r = 150, t = 16, bt = 40, X = i => l + i * (w - l - r) / Math.max(1, at.length - 1), Y = v => h - bt - (v - 1) / 4 * (h - t - bt);
+    let s = '';
+    for (let v = 1; v <= 5; v++) s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + HAIR + '"/>' + tx(l - 12, Y(v) + 4, v, { a: 'end', s: 11, c: PEN2 });
+    at.forEach((a, i) => { s += tx(X(i), h - 14, a, { a: 'middle', s: 12, c: PEN2 }); });
+    const dash = ['', '6 4', '2 3', '10 3 2 3', '1 5'], ends = [];
+    names.forEach((n, j) => {
+      const you = n === 'you', d = at.map((a, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(+rk[n][a] || 1)).join(' ');
+      s += '<path d="' + d + '" fill="none" stroke="' + (you ? PEN : PEN2) + '" stroke-width="' + (you ? 3 : 1.4) + '"' + (you ? '' : ' stroke-dasharray="' + dash[j % 5] + '"') + '/>';
+      if (you) at.forEach((a, i) => { s += '<circle cx="' + X(i) + '" cy="' + Y(+rk[n][a] || 1) + '" r="4.5" fill="' + (guess('rankings') ? '#E8E2D6' : PEN) + '" stroke="' + PEN + '" stroke-width="1.5"/>'; });
+      ends.push({ y: Y(+rk[n][at[at.length - 1]] || 1), n: you ? P.you : n, you });
+    });
+    ends.sort((a, c) => a.y - c.y).forEach((e, i, A) => { if (i && e.y - A[i - 1].y < 15) e.y = A[i - 1].y + 15; s += tx(w - r + 12, e.y + 4, e.n, { s: 12, w: e.you ? 500 : 400, c: e.you ? PEN : PEN2 }); });
+    return figBox('strategy_canvas', W(w, h, s, L.figures.strategy_canvas), 'rankings', ['2.4', '2.7', '2.8'], gm('rankings'));
+  }
+  function rings() {
+    const pm = get('people_map');
+    if (!pm) return figBox('partner_rings', '', 'people_map', ['3.2']);
+    const w = 640, h = 380, cx = 320, cy = 190, RR = [62, 118, 172];
+    let s = '';
+    RR.slice().reverse().forEach((r, i) => { s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + ['rgba(205,190,163,.18)', 'rgba(205,190,163,.32)', 'rgba(205,190,163,.5)'][i] + '" stroke="' + PEN2 + '" stroke-width="1"/>'; });
+    RR.forEach((r, i) => { s += tx(cx, cy - r + 14, FW.rings[i + 1], { a: 'middle', s: 10.5, c: PEN2 }); });
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="24" fill="' + PEN + '"/>' + tx(cx, cy + 4, P.you, { a: 'middle', s: 12, c: '#E8E2D6', w: 500 });
+    [1, 2, 3].forEach(ring => {
+      const on = pm.filter(p => +p.ring === ring), r = RR[ring - 1] - (ring === 1 ? 22 : 26);
+      on.forEach((p, i) => {
+        const a = (ring * 0.9 + i / on.length * Math.PI * 2) % (Math.PI * 2), x = cx + Math.cos(a) * (r + 4), y = cy + Math.sin(a) * (r + 4) * .92, right = Math.cos(a) >= 0;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + PEN + '"/>' + tx(x + (right ? 10 : -10), y - 1, p.name, { a: right ? null : 'end', s: 12.5, w: 500 }) + tx(x + (right ? 10 : -10), y + 13, p.role || '', { a: right ? null : 'end', s: 11, c: PEN2 });
+      });
+    });
+    return figBox('partner_rings', W(w, h, s, L.figures.partner_rings), 'people_map', ['3.2']);
+  }
+  function incomeMix(compact) {
+    const mx = get('model_mix');
+    if (!mx) return figBox('income_mix', '', 'model_mix', ['4.5']);
+    const w = 620, h = compact ? 118 : 130, tot = mx.reduce((a, m) => a + (+m.share || 0), 0) || 1;
+    let s = '', x = 0;
+    mx.forEach((m, i) => {
+      const ww = (+m.share || 0) / tot * w;
+      s += '<rect x="' + x + '" y="34" width="' + Math.max(0, ww - 3) + '" height="34" fill="' + [PEN, KR, 'rgba(28,25,21,.45)', '#D8CDB8'][i % 4] + '"/>';
+      s += tx(x, 22, m.model + ', ' + DS(+m.share || 0, 'pct'), { s: 13, w: 500 }) + tx(x, 90, m.payer || '', { s: 12, c: PEN2 });
+      x += ww;
+    });
+    return figBox('income_mix', W(w, h, s, L.figures.income_mix), 'model_mix', ['4.5']);
+  }
+  function priceBand() {
+    const pr = get('price_range'), price = num(get('price')), rv = (get('rival_prices') || []).map(r => ({ n: r.rival, v: num(r.after != null ? r.after : r.listed) })).filter(r => r.v != null);
+    if (!pr && price == null) return figBox('price_band', '', 'price_range', ['5.7', '5.8']);
+    // the band comes from sums.van_westendorp over the replies when they exist; the stored figure is the fallback
+    let vw = null; const rep = get('price_replies');
+    if (rep && rep.length) vw = M.van_westendorp(rep);
+    const band = vw ? { lowest: vw.PMC, optimal: vw.OPP, indifference: vw.IPP, highest: vw.PME, n: vw.n_valid, state: vw.state } : pr || {};
+    const all = [band.lowest, band.highest, price].concat(rv.map(r => r.v)).filter(v => v != null);
+    const lo = Math.min(...all) * .9, hi = Math.max(...all) * 1.06, w = 640, h = 206, l = 10, r = 10, X = v => l + (v - lo) / (hi - lo) * (w - l - r);
+    let s = '<line x1="' + l + '" x2="' + (w - r) + '" y1="96" y2="96" stroke="' + PEN + '" stroke-width="1.5"/>';
+    if (band.state !== 'hidden' && band.lowest != null && band.highest != null) {
+      s += '<rect x="' + X(band.lowest) + '" y="70" width="' + (X(band.highest) - X(band.lowest)) + '" height="26" fill="' + (band.state === 'solid' ? KR : 'rgba(191,174,143,.5)') + '"/>';
+      s += tx(X(band.lowest), 62, FW.lowest + ' ' + DS(band.lowest, 'money'), { s: 11.5, c: PEN2 }) + tx(X(band.highest), 62, FW.highest + ' ' + DS(band.highest, 'money'), { a: 'end', s: 11.5, c: PEN2 });
+      [['optimal', FW.optimal], ['indifference', FW.indifference]].forEach(([k, n], i) => { if (band[k] != null) s += '<line x1="' + X(band[k]) + '" x2="' + X(band[k]) + '" y1="70" y2="106" stroke="' + PEN + '" stroke-width="1.2"/>' + tx(X(band[k]) + (i ? 5 : -5), 118, n + ' ' + DS(band[k], 'money'), { a: i ? null : 'end', s: 11.5, w: 500 }); });
+    }
+    if (price != null) s += '<path d="M' + X(price) + ' 96 l-8 -16 h16z" fill="' + PEN + '"/>' + tx(X(price), 30, FW.your_price + ' ' + DS(price, 'money'), { a: 'middle', s: 13, w: 500 });
+    rv.forEach((r, i) => { s += '<line x1="' + X(r.v) + '" x2="' + X(r.v) + '" y1="100" y2="' + (134 + i * 18) + '" stroke="' + PEN2 + '"/>' + tx(X(r.v) + 4, 144 + i * 18, r.n + ' ' + DS(r.v, 'money'), { s: 11, c: PEN2 }); });
+    const cap = band.state === 'hidden' ? FW.band_hidden : band.state === 'faint' ? fill(FW.replies, { n: band.n }) + '. ' + FW.band_faint : band.n ? fill(FW.replies, { n: band.n }) : '';
+    return figBox('price_band', W(w, h, s, L.figures.price_band) + (cap ? '<p class="src">' + esc(cap) + '</p>' : ''), 'price_range', ['5.7', '5.8']);
+  }
+  function cashLines() {
+    const R = { hard: fc('hard'), likely: fc('likely'), bright: fc('bright') };
+    if (R.likely.incomplete) return figBox('cash_lines', '<div class="empty">' + esc(blankLine('break_even')) + '</div>' + missLine(R.likely), 'break_even', ['6.16']);
+    const bet = !sealed('bet_cash_line') && has('bet_cash_line') ? get('bet_cash_line') : null;
+    const vals = [].concat(...Object.values(R).filter(r => !r.incomplete).map(r => r.rows.map(x => x.closing_cash)), bet || [], [0]);
+    const lo = Math.min(...vals), hi = Math.max(...vals), w = 660, h = 320, l = 70, rr = 92, t = 16, bt = 34;
+    const X = m => l + (m - 1) / 35 * (w - l - rr), Y = v => t + (hi - v) / (hi - lo || 1) * (h - t - bt);
+    let s = '';
+    [12, 24].forEach(m => { s += '<line x1="' + X(m + .5) + '" x2="' + X(m + .5) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="' + HAIR + '"/>'; });
+    [1, 2, 3].forEach(n => { s += tx(X(n * 12 - 5.5), h - 10, fill(P.years, { n }), { a: 'middle', s: 11.5, c: PEN2 }); });
+    s += '<line x1="' + l + '" x2="' + (w - rr) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="' + PEN + '" stroke-width="1.2"/>' + tx(l - 8, Y(0) + 4, '0', { a: 'end', s: 11, c: PEN2 });
+    s += tx(l - 8, Y(hi) + 4, DS(hi, 'money'), { a: 'end', s: 11, c: PEN2 }) + tx(l - 8, Y(lo) + 4, DS(lo, 'money'), { a: 'end', s: 11, c: PEN2 });
+    const st = { hard: [1.4, '6 4', PEN2], likely: [3, '', PEN], bright: [1.4, '', PEN2] }, ends = [];
+    Object.keys(R).forEach(k => {
+      const r = R[k]; if (r.incomplete) return;
+      s += '<path d="' + r.rows.map((x, i) => (i ? 'L' : 'M') + X(x.m).toFixed(1) + ' ' + Y(x.closing_cash).toFixed(1)).join(' ') + '" fill="none" stroke="' + st[k][2] + '" stroke-width="' + st[k][0] + '"' + (st[k][1] ? ' stroke-dasharray="' + st[k][1] + '"' : '') + '/>';
+      ends.push({ y: Y(r.rows[35].closing_cash), n: L.futures[k], k });
+    });
+    if (bet) { s += '<path d="' + bet.map((v, i) => (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ') + '" fill="none" stroke="' + PEN2 + '" stroke-width="1.4" stroke-dasharray="1 4" stroke-linecap="round"/>'; ends.push({ y: Y(bet[bet.length - 1]), n: FW.drawn_guess, k: 'bet' }); }
+    const L0 = R.likely; s += '<circle cx="' + X(L0.lowest_month) + '" cy="' + Y(L0.lowest_cash) + '" r="5" fill="#E8E2D6" stroke="' + PEN + '" stroke-width="2"/>';
+    ends.sort((a, c) => a.y - c.y).forEach((e, i, A) => { if (i && e.y - A[i - 1].y < 15) e.y = A[i - 1].y + 15; s += tx(w - rr + 10, e.y + 4, e.n, { s: 12, w: e.k === 'likely' ? 500 : 400, c: e.k === 'likely' ? PEN : PEN2 }); });
+    const facts = '<p class="src">' + esc(L0.break_even_month == null ? FW.no_break_even : fill(FW.break_even, { m: L0.break_even_month })) + '. ' + esc(fill(FW.lowest_cash, { v: (cur() ? cur() + ' ' : '') + DS(L0.lowest_cash, 'money'), m: L0.lowest_month })) + '.</p>';
+    return figBox('cash_lines', W(w, h, s, L.figures.cash_lines) + facts, 'break_even', ['6.15', '6.16'], fcGuess());
+  }
+  function projections() {
+    const r = fc('likely'), ind = (get('indicators') || [])[0];
+    const NC = esc(FW.not_in_engine);
+    const row = (n, f) => [esc(L.projection_rows[n])].concat(r.incomplete ? [P.dash, P.dash, P.dash] : r.years.map(f));
+    const rows = [
+      (function () { const opm = get('orders_per_month'); const c = y => M.customers_from_units(y.units, +opm || 0); return r.incomplete || !(+opm) ? [esc(L.projection_rows[0]), P.dash, P.dash, P.dash] : row(0, y => DS(Math.round(c(y)), 'units', 'b')); })(),
+      row(1, y => DS(y.units, 'units', 'b')), row(2, y => DS(y.revenue, 'money', 'b')), row(3, y => DS(y.gross_profit, 'money', 'b')),
+      row(4, y => DS(y.total_costs, 'money', 'b')),
+      row(5, y => DS(y.net_profit, 'money', 'b')), row(6, y => DS(y.closing_cash, 'money', 'b')),
+      [esc(L.projection_rows[7]), P.dash, P.dash, P.dash],
+      [esc(L.projection_rows[8]) + (ind ? nt(ind.measure) : ''), ind ? plain(ind.now) : P.dash, P.dash, ind ? plain(ind.year3) : P.dash]
+    ];
+    const body = tbl([esc(cur())].concat(yrs), rows) + (r.incomplete ? missLine(r) : '<p class="src">' + esc(L.projection_rows[7]) + ': ' + NC + '</p>');
+    return figBox('projections_table', body, 'break_even', ['6.7', '6.9', '6.10', '6.11', '7.13'], fcGuess());
+  }
+  function milestones() {
+    const ms = get('milestones');
+    if (!ms) return figBox('milestones', '', 'milestones', ['8.6']);
+    const w = 640, h = 64, l = 8, r = 8, X = m => l + (Math.min(36, Math.max(0, m)) / 36) * (w - l - r);
+    let s = '<line x1="' + l + '" x2="' + (w - r) + '" y1="30" y2="30" stroke="' + PEN + '" stroke-width="1.5"/>';
+    for (let m = 0; m <= 36; m += 12) s += '<line x1="' + X(m) + '" x2="' + X(m) + '" y1="24" y2="36" stroke="' + PEN + '"/>' + tx(X(m), 54, fill(P.month, { m }), { a: m ? (m === 36 ? 'end' : 'middle') : null, s: 11, c: PEN2 });
+    const seen = {};
+    ms.forEach(m => { const k = m.month; seen[k] = (seen[k] || 0) + 1; s += '<circle cx="' + X(k) + '" cy="' + (30 - (seen[k] - 1) * 11) + '" r="5" fill="' + PEN + '" stroke="#E8E2D6" stroke-width="1.5"/>'; });
+    const list = ms.slice().sort((a, c) => a.month - c.month).map(m => '<div class="ms o"><span>' + esc(fill(P.month, { m: m.month })) + '</span><span>' + esc(m.text) + '</span></div>').join('');
+    return figBox('milestones', W(w, h, s, L.figures.milestones) + list, 'milestones', ['8.6']);
+  }
+
+
+  // the pencil sketch of each chapter's own figure, drawn before any answer exists: shape only, no values
+  function sketch(n) {
+    const A = 'rgba(28,25,21,.34)', B = 'rgba(28,25,21,.2)', T = 'rgba(205,190,163,.3)';
+    const ln = (d, o = {}) => '<path d="' + d + '" fill="' + (o.f || 'none') + '" stroke="' + (o.c || A) + '" stroke-width="' + (o.w || 1.2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : '') + ' stroke-linecap="round" stroke-linejoin="round"/>';
+    const ci = (x, y, r, o = {}) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (o.f || 'none') + '" stroke="' + (o.c || A) + '" stroke-width="' + (o.w || 1.2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : '') + '/>';
+    const D = {
+      1: ['bubbles', '<rect x="320" y="20" width="250" height="140" fill="' + T + '"/>' + ln('M60 16V300H580') + ln('M320 20V300M60 160H570', { c: B, d: '3 5' }) +
+          ci(440, 78, 30) + ci(515, 112, 18) + ci(385, 122, 11) + ci(240, 205, 40, { d: '4 4' }) + ci(140, 250, 15)],
+      2: ['strategy_canvas', [40, 100, 160, 220, 280].map(y => ln('M60 ' + y + 'H560', { c: B, w: 1 })).join('') +
+          ln('M60 220L160 40L260 40L360 40L460 160L560 40', { w: 2 }) + ln('M60 100L160 160L260 220L360 100L460 100L560 220', { d: '6 5' }) + ln('M60 160L160 220L260 160L360 220L460 40L560 160', { d: '2 4' })],
+      3: ['partner_rings', ci(300, 170, 150, { f: 'rgba(205,190,163,.14)' }) + ci(300, 170, 100, { f: 'rgba(205,190,163,.18)' }) + ci(300, 170, 50, { f: 'rgba(205,190,163,.24)' }) + ci(300, 170, 14, { f: 'rgba(28,25,21,.18)' }) +
+          [[340, 140, 4], [262, 196, 4], [390, 210, 4], [215, 120, 4], [300, 72, 4], [420, 92, 4], [170, 230, 4], [455, 250, 4]].map(p => ci(p[0], p[1], p[2], { f: A, w: 0 })).join('')],
+      4: ['income_mix', ln('M40 150h270v52h-270z', { f: 'rgba(28,25,21,.07)' }) + ln('M318 150h156v52h-156z', { f: T }) + ln('M482 150h78v52h-78z') +
+          ln('M40 128h120M318 128h90M482 128h56', { c: B, w: 4 }) + ln('M40 228h80M318 228h60M482 228h50', { c: B }) + ln('M175 140C230 70 340 70 396 140', { d: '4 5' }) + ln('M388 132l8 8l3-11')],
+      5: ['price_band', ln('M30 200H570') + '<rect x="190" y="170" width="230" height="30" fill="' + T + '"/>' + ln('M190 170h230v30h-230z', { c: B }) +
+          ln('M330 196l-9-18h18z', { f: 'rgba(28,25,21,.2)' }) + ln('M120 204V252M470 204V270M255 166V214', { c: B }) + ln('M330 160V110', { c: B, d: '2 4' })],
+      6: ['cash_lines', ln('M40 170H560', { w: 1.4 }) + ln('M213 20V310M386 20V310', { c: B, d: '2 5' }) +
+          ln('M40 150C90 210 140 262 190 262C270 262 330 150 560 40', { w: 2 }) + ln('M40 150C100 230 160 300 220 300C300 300 380 220 560 150', { d: '6 5' }) + ln('M40 150C80 190 120 220 160 220C230 220 300 110 560 20') + ci(190, 262, 6)],
+      7: ['change_road', ln('M70 270L230 205L390 135L545 62', { d: '5 6' }) + [[70, 270], [230, 205], [390, 135], [545, 62]].map(p => ci(p[0], p[1], 15) + ln('M' + p[0] + ' ' + (p[1] + 15) + 'V305', { c: B })).join('') + ln('M40 305H570')],
+      8: ['milestones', ln('M40 170H560', { w: 1.5 }) + [40, 213, 386, 560].map(x => ln('M' + x + ' 160V180')).join('') +
+          [[92, 170], [150, 170], [150, 156], [250, 170], [330, 170], [430, 170], [505, 170]].map(p => ci(p[0], p[1], 5, { f: 'rgba(28,25,21,.22)' })).join('') + ln('M92 190V250M250 190V230M430 190V262', { c: B, d: '2 4' })]
+    }[n];
+    return '<figure class="sk" aria-hidden="true"><figcaption>' + esc(L.figures[D[0]]) + '</figcaption><svg viewBox="0 0 600 320">' + D[1] + '</svg></figure>';
+  }
+
+  // ---------------------------------------------------------------- the sheets
+  const sheets = [];
+  const foot = (left) => '<div class="sh-foot"><span>' + esc(left) + '</span><span>' + stampText + '</span></div>';
+  const firm = (get('contact_details') || {}).name;
+  const states = [1, 2, 3, 4, 5, 6, 7, 8].map(n => K.chapterState(b, n));
+  const nDone = states.filter(s => s === 'done').length;
+  const hereN = states.findIndex(s => s !== 'done') + 1;   // the first chapter not yet done; 0 when the plan is whole
+  const NUM = n => L.chapters[n].number;
+
+  // cover
+  (() => {
+    const row = (href, n, t, st, here) => '<a class="ct ' + st + '" href="' + href + '">' + (here ? '<span class="here"><svg viewBox="0 0 22 10"><path d="M0 5h19M15 1l4 4-4 4" fill="none" stroke="#1C1915" stroke-width="1.6"/></svg>' + esc(L.status.here) + '</span>' : '') +
+      '<span class="n">' + esc(n) + '</span><span class="t">' + esc(t) + '</span><span class="s">' + (st ? '<i class="dot ' + st + '"></i>' + esc(L.status[st]) : '') + '</span></a>';
+    const sumState = nDone === 8 ? 'done' : (L.summary_pages && Object.keys(get('summary') || {}).length) ? 'progress' : 'ahead';
+    const peek = Math.max(1, nDone);   // one page edge beneath the cover for every chapter written
+    sheets.push({ cls: 'cover', tab: P.tab_cover, ti: 0, r: '-.4deg', shadow: peek, html:
+      '<div><div class="stamp">' + stampText + '</div><p class="k">' + esc(P.title) + '</p>' +
+      '<h1 class="' + (firm ? 'own' : 'unnamed') + '">' + esc(firm || P.firm_unnamed) + '</h1>' +
+      '<p class="ttl">' + esc(fill(P.dated, { date: today })) + '</p>' +
+      '<p class="lede">' + esc(P.lede) + '</p></div>' +
+      '<div><div class="prog" aria-hidden="true">' + states.map(s => '<i class="' + s + '"></i>').join('') + '</div>' +
+      '<p class="k" style="margin-bottom:26px">' + esc(fill(P.progress, { n: nDone })) + '</p>' +
+      '<p class="k">' + esc(P.contents) + '</p><nav class="contents">' +
+      row('#summary', '', P.summary_title, sumState, false) +
+      [1, 2, 3, 4, 5, 6, 7, 8].map(n => row('#ch-' + n, NUM(n), L.chapters[n].title, states[n - 1], n === hereN)).join('') +
+      row('#model', '', P.contents_model, '', false) + row('#next', '', P.contents_next, '', false) + '</nav></div>' +
+      '<div><p class="legend">' + GM + '<span>' + esc(P.guess_note) + '</span></p><p class="legend screen-only" style="margin-top:6px">' + esc(P.sample_never) + '</p>' + foot(firm || P.firm_unnamed) + '</div>' });
+  })();
+
+  // chapters
+  const LEAD = { 1: 'promise_v1', 2: 'advantage', 3: 'partner_reason', 4: 'funnel_reason', 5: 'viability_case', 6: 'scenario_notes', 7: 'mission', 8: 'far_goal' };
+  const DRAWN = new Set(['importance', 'dissatisfaction', 'market_size', 'rankings', 'people_map', 'model_mix', 'price_range', 'price_replies', 'bet_cash_line', 'milestones']);
+  const FIGS = { 1: () => '<div class="figs2">' + bubbles() + marketCircles() + '</div>', 2: canvas, 3: rings, 4: () => incomeMix(), 5: priceBand, 6: cashLines, 7: () => '', 8: milestones };
+  for (let n = 1; n <= 8; n++) {
+    const keys = K.KEYS.filter(k => k.chapter === n), st = states[n - 1], C = L.chapters[n];
+    const any = keys.some(k => has(k.key));
+    const ti = n, r = ['.35deg', '-.3deg', '.25deg', '-.4deg'][n % 4];
+    if (st === 'ahead' && !any) {
+      sheets.push({ id: 'ch-' + n, cls: 'unreached', tab: C.number, ti, r, html: '<p class="k">' + esc(C.number) + '</p><h2>' + esc(C.title) + '</h2><p class="holds">' + esc(C.holds) + '</p>' +
+        '<p class="holds" style="color:var(--pen-3)">' + esc(C.unreached) + '</p><div class="wait-pg">' + sketch(n) +
+        '<div><p class="qs-k">' + esc(P.questions_label) + '</p><ul class="qs">' + (C.questions || []).map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div></div>' + foot(C.title) });
+      continue;
+    }
+    const lk = LEAD[n];
+    const lead = has(lk) ? '<p class="lead own">' + show(lk, get(lk)) + gm(lk) + '</p>' + srcLine([K.BY[lk].step]) : '';
+    let dl = '';
+    const skipped = [];
+    keys.forEach(k => {
+      if (DRAWN.has(k.key) || k.key === lk) return;
+      if (n === 1 && +b.trading === 1 && /^bet_/.test(k.key) && !has(k.key)) return;          // a trading firm files facts, not bets
+      if (n === 1 && +b.trading !== 1 && ['sales_last_year', 'customers_now', 'legal_form'].includes(k.key) && !has(k.key)) return;
+      const dt = '<dt>' + esc(label(k.key)) + '<span class="st">' + builtLink(k.step) + '</span></dt>';
+      if (k.seal && has(k.key) && sealed(k.key)) dl += dt + '<dd>' + sealBox(k.key) + '</dd>';
+      else if (has(k.key) || k.derived) {
+        const v = show(k.key, get(k.key)), words = typeof get(k.key) === 'string';   // orange only beside the founder's own sentence or name
+        dl += v && v !== P.dash ? (words ? dt.replace('<dt>', '<dt class="o">') + '<dd class="own">' : dt + '<dd>') + v + gm(k.key) + '</dd>' : dt + '<dd class="wait">' + esc(blankLine(k.key)) + '</dd>';
+      } else if (st === 'done') skipped.push(label(k.key));
+      else dl += dt + '<dd class="wait">' + esc(blankLine(k.key)) + '</dd>';
+    });
+    if (skipped.length) dl += '<dt>' + esc(P.left_blank_k) + '</dt><dd class="wait skipped"><b>' + skipped.map(esc).join(', ') + '.</b> ' + esc(P.left_blank_many) + '</dd>';
+    sheets.push({ id: 'ch-' + n, tab: C.number, ti, r, html: '<p class="k">' + esc(C.number) + ', ' + esc(L.status[st]) + '</p><h2>' + esc(C.title) + '</h2><p class="holds">' + esc(C.holds) + '</p>' + lead + FIGS[n]() + '<dl class="ledger">' + dl + '</dl>' + foot(C.title) });
+  }
+
+  // the model on one page
+  (() => {
+    const wait = n => '<p class="w">' + esc(fill(L.model.waiting, { n })) + '</p>';
+    const partners = get('launch_partners') || (get('people_map') || []).filter(p => +p.ring === 1).map(p => p.name);
+    const chain = (get('chains') || [])[((get('launch_chains') || [0])[0]) || 0];
+    const offer = get('lead_offer'), promise = get('promise_v2') || get('promise_v1');
+    const serves = (get('chosen_segments') || []).map(segName);
+    const r = fc('likely'), mx = get('model_mix');
+    let costs = wait(6);
+    if (!r.incomplete) {
+      const y = r.years[0], items = [[FW.costs_direct, y.direct_cost], [FW.costs_people, y.payroll], [FW.costs_over, y.overheads], [FW.costs_other, y.other_costs]];
+      const mxv = Math.max(...items.map(i => i[1]), 1);
+      costs = '<div class="bars">' + items.map(([n, v]) => '<div class="b"><span>' + esc(n) + '</span><span>' + money(v) + '</span><i class="lt" style="width:' + (v / mxv * 100).toFixed(1) + '%"></i></div>').join('') + '</div><p class="src">' + esc(FW.costs_year) + fcGuess() + '</p>';
+    }
+    const income = mx ? '<div class="bars">' + mx.map(m => '<div class="b"><span>' + esc(m.model) + nt(m.payer) + '</span><span>' + DS(+m.share || 0, 'pct') + '</span><i style="width:' + ((+m.share || 0) * 100).toFixed(1) + '%"></i></div>').join('') + '</div>' : wait(4);
+    sheets.push({ id: 'model', tab: P.tab_model, ti: 9, r: '-.25deg', html: '<p class="k">' + esc(P.model_lede) + '</p><h2>' + esc(L.page.model_title) + '</h2><p class="holds"></p>' +
+      '<div class="road">' +
+      '<div><h3>' + esc(L.model.partners) + '</h3>' + (partners && partners.length ? partners.map(p => '<p class="own">' + esc(p) + '</p>').join('') : wait(3)) + '</div>' +
+      '<div><h3>' + esc(L.model.road) + '</h3>' + (chain ? chain.steps.map(s => '<p class="own">' + esc(s) + '</p>').join('') : wait(3)) + '</div>' +
+      '<div><h3>' + esc(L.model.offers) + '</h3>' + (offer ? '<p class="big own">' + esc(offer) + '</p>' : '') + (promise ? '<p class="own">' + esc(promise) + '</p>' : '') + (!offer && !promise ? wait(1) : '') + '</div>' +
+      '<div><h3>' + esc(L.model.serves) + '</h3>' + (serves.length ? serves.map(s => '<p class="own">' + esc(s) + '</p>').join('') : wait(1)) + '</div></div>' +
+      '<div class="tacc"><div><h3>' + esc(L.model.costs) + '</h3>' + costs + '</div><div><h3>' + esc(L.model.income) + '</h3>' + income + '</div></div>' + foot(L.page.model_title) });
+  })();
+
+  // Executive Summary: 13 sections on three pages
+  (() => {
+    const sm = get('summary') || {};
+    const feeds = n => K.KEYS.filter(k => k.sections.includes(n) && k.step !== 'F');
+    const chaptersOf = n => [...new Set(feeds(n).map(k => k.chapter))].sort().join(', ');
+    const steps = n => { const f = feeds(n).filter(k => has(k.key)); return (f.length ? f : feeds(n)).map(k => k.step); };
+    const waitS = n => '<p class="w">' + esc(fill(L.sections['s.' + n].waiting, { chapters: chaptersOf(n) })) + '</p>';
+    const text = n => {
+      if (sm['s' + n]) return '<p class="own">' + esc(sm['s' + n]) + '</p>';
+      const prose = v => (typeof v === 'string' ? [v] : v && typeof v === 'object' && !Array.isArray(v) ? Object.values(v).filter(x => typeof x === 'string') : []);
+      const stop = t => (/[.!?]$/.test(t) ? t : t + '.');
+      const parts = [].concat(...feeds(n).filter(k => k.kind === 'text' && has(k.key) && !sealed(k.key)).map(k => prose(get(k.key))))
+        .map(t => t.trim()).filter(t => t.split(/\s+/).length >= 3).map(t => esc(stop(t)));
+      return parts.length ? '<p class="own">' + parts.join(' ') + '</p>' : waitS(n);
+    };
+    const sec = (n, col, body) => '<section style="grid-column:' + col + '"><h4>' + esc(L.sections['s.' + n].title) + '</h4>' + body + srcLine(steps(n)) + '</section>';
+    const fo = k => '<p class="w">' + esc(L.placeholders['k.' + k] || P.founder_only) + '</p>';
+    const cd = get('contact_details') || {};
+    const s1 = '<div class="nm ' + (cd.name ? 'own' : 'w') + '">' + esc(cd.name || P.firm_unnamed) + '</div>' + (has('tagline') ? '<p class="tg own">' + esc(get('tagline')) + '</p>' : fo('tagline')) +
+      '<p class="w">' + esc([cd.address, cd.email, cd.website].filter(Boolean).join(', ')) + '</p>';
+    const fd = get('founders');
+    const s2 = fd ? '<div class="fdr">' + fd.map(f => '<div class="own"><b>' + esc(f.name) + '</b>' + esc(f.background) + '</div>').join('') + '</div>' : waitS(2);
+    const vs = get('venture_status');
+    const s3 = vs ? '<dl class="kv">' + vs.map(v => '<dt>' + esc(v.fact) + '</dt><dd>' + esc(v.value) + '</dd>').join('') + '</dl>' : fo('venture_status');
+    const as = get('asks');
+    const s6 = as ? '<p class="own"><b>' + esc((as.items || []).join(', ')) + '.</b> ' + esc(as.use || '') + '</p>' : fo('asks');
+    const pg = (p, inner) => sheets.push({ id: p === 1 ? 'summary' : 'summary-' + p, cls: 'es', tab: P.tab_summary, ti: 10, r: ['.2deg', '-.25deg', '.3deg'][p - 1], raw: true, html:
+      '<div class="in"><div class="eh"><b>' + esc(p === 1 ? P.summary_title : L.summary_pages[p]) + '</b><span>' + esc(L.summary_pages[p]) + ', ' + esc(fill(P.page_of, { n: p })) + '</span></div><div class="grid">' + inner + '</div>' +
+      '<div class="ef"><span>' + esc(cd.name || P.firm_unnamed) + '</span><span>' + stampText + '</span></div></div>' });
+    const band = () => {
+      const r = fc('likely'), ok = !r.incomplete, as = get('asks') || {}, BW = L.summary_band, ask = num(as.amount), c = cur() ? esc(cur()) : '';
+      const cell = (lab, val, sub) => '<div><dt>' + esc(lab) + '</dt><dd>' + val + (sub ? '<small>' + sub + '</small>' : '') + '</dd></div>';
+      return '<div class="bandw"><dl class="band">' +
+        cell(BW.asked, ask == null ? P.dash : DS(ask, 'money', 'b'), ask == null ? esc(BW.asked_waiting) : c) +
+        cell(BW.break_even, !ok ? P.dash : r.break_even_month == null ? esc(FW.no_break_even) : esc(fill(P.month, { m: r.break_even_month })) + fcGuess(), '') +
+        cell(BW.lowest, ok ? DS(r.lowest_cash, 'money', 'b') + fcGuess() : P.dash, ok ? esc(fill(BW.lowest_when, { m: r.lowest_month })) + (c ? ', ' + c : '') : '') +
+        '<div class="rv"><dt>' + esc(BW.revenue) + (c ? ', ' + c : '') + '</dt><dd>' + [0, 1, 2].map(i => '<span><i>' + esc(fill(P.years, { n: i + 1 })) + '</i><b>' + (ok ? DS(r.years[i].revenue, 'money', 'b') : P.dash) + '</b></span>').join('') + '</dd></div>' +
+        '</dl>' + srcLine(['6.9', '6.16', 'F']) + '</div>';
+    };
+    // the graphs inside the summary are the chapter figures, compact
+    const strip = h => h.replace(/<figure class="fg"[^>]*><figcaption>[\s\S]*?<\/figcaption>/, '<div>').replace(/<\/figure>$/, '</div>');
+    pg(1, sec(1, '1 / -1', s1) + band() + sec(2, '1 / 8', s2) + sec(3, '8 / -1', s3) + sec(4, '1 / 7', text(4)) + sec(5, '7 / -1', text(5)) + sec(6, '1 / -1', s6));
+    pg(2, sec(7, '1 / 8', text(7)) + '<section class="esf" style="grid-column:8 / -1">' + strip(marketCircles()) + '</section>' +
+      sec(8, '1 / 8', text(8)) + '<section class="esf" style="grid-column:8 / -1">' + strip(canvas()) + '</section>' +
+      sec(9, '1 / 8', text(9)) + '<section class="esf" style="grid-column:8 / -1">' + strip(incomeMix(true)) + '</section>');
+    pg(3, sec(11, '1 / -1', strip(projections())) + '<div class="col">' + sec(10, 'auto', text(10)) +
+      sec(12, 'auto', text(12) + (has('un_goals') ? '<p class="own">' + get('un_goals').map(g => esc(g.number + ', ' + g.name)).join('<br>') + '</p>' : '')) + '</div>' +
+      sec(13, '7 / -1', text(13) + strip(milestones())));
+  })();
+
+  // the next thirty days, the last page
+  (() => {
+    const items = [];
+    K.KEYS.filter(k => k.next30 && has(k.key)).forEach(k => { const v = get(k.key); (Array.isArray(v) ? v : [v]).forEach(d => { if (d && d.date) items.push(d); }); });
+    const uniq = []; items.sort((a, c) => String(a.date).localeCompare(String(c.date))).forEach(d => { if (!uniq.some(u => u.date === d.date && u.what === d.what)) uniq.push(d); });
+    const t0 = new Date(); t0.setHours(12, 0, 0, 0);
+    const on = new Set(uniq.map(d => Math.round((new Date(d.date + 'T12:00:00') - t0) / 864e5)));
+    const days = Array.from({ length: 30 }, (_, i) => '<i class="' + (on.has(i + 1) ? 'on ' : '') + ((new Date(+t0 + (i + 1) * 864e5)).getDay() === 1 ? 'wk' : '') + '"></i>').join('');
+    sheets.push({ id: 'next', tab: P.tab_next, ti: 10, r: '-.35deg', html: '<p class="k">' + esc(P.next30_lede) + '</p><h2>' + esc(P.next30_title) + '</h2><p class="holds"></p>' +
+      '<div class="days" aria-hidden="true">' + days + '</div>' +
+      (uniq.length ? (() => { const dd = d => Math.round((new Date(d.date + 'T12:00:00') - t0) / 864e5), cal = a => '<dl class="cal">' + a.map(d => '<dt class="o">' + esc(date(d.date)) + '</dt><dd class="own">' + esc(d.what) + '</dd>').join('') + '</dl>', soon = uniq.filter(d => dd(d) <= 30), later = uniq.filter(d => dd(d) > 30);
+        return (soon.length ? cal(soon) : '<dl class="ledger"><dt></dt><dd class="wait">' + esc(P.next30_none_soon) + '</dd></dl>') + (later.length ? '<h3 class="later">' + esc(P.next30_later) + '</h3>' + cal(later) : ''); })() : '<dl class="ledger"><dt></dt><dd class="wait">' + esc(P.next30_empty) + '</dd></dl>') + foot(P.next30_title) });
+  })();
+
+  // the Executive Summary is what a lender reads first: it follows the cover
+  { const es = sheets.filter(x => x.cls === 'es'); for (const x of es) sheets.splice(sheets.indexOf(x), 1); sheets.splice(1, 0, ...es); }
+  // ---------------------------------------------------------------- deal the sheets onto the table
+  const edges = n => Array.from({ length: Math.min(8, n) }, (_, i) => '0 ' + (5 + i * 5) + 'px 0 -' + (1 + i) + 'px ' + ['#DCD4C5', '#D2C9B8', '#C8BFAE'][i % 3]).join(',');
+  $('stack').innerHTML = sheets.map(s => '<section class="sheet ' + (s.cls || '') + '"' + (s.id ? ' id="' + s.id + '"' : '') + ' style="--r:' + s.r + ';--ti:' + s.ti + (s.shadow ? ';box-shadow:' + edges(s.shadow) + ',22px 30px 60px rgba(0,0,0,.55)' : '') + '">' +
+    '<span class="tab' + (s.cls === 'cover' ? ' tcover' : '') + '">' + esc(s.tab) + '</span>' + s.html + '</section>').join('');
+  $('foot').innerHTML = '<span>' + esc(P.viewing_readonly && D.viewing ? P.viewing_readonly : '') + '</span>';
+  const still = Q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('dealt'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    [...document.querySelectorAll('.sheet')].slice(1).forEach(s => { if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('dealt'); io.observe(s); } });
+  }
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  const fitRoom = () => {
+    const g = document.querySelector('#summary-2 .grid');
+    if (!g || getComputedStyle(g).display !== 'grid') return;
+    const pg = g.closest('.in'), over = () => { const a4 = Math.round(pg.offsetWidth * 297 / 210) + 2; return pg.offsetHeight > a4 || pg.scrollHeight > a4; };
+    g.classList.remove('roomy', 'roomy-s');
+    for (const k of ['roomy', 'roomy-s']) { g.classList.add(k); if (!over()) return; g.classList.remove(k); }
+  };
+  fitRoom();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRoom);
+  addEventListener('beforeprint', fitRoom); addEventListener('afterprint', fitRoom);
+  matchMedia('print').addEventListener('change', fitRoom);
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1335 @@
+{
+ "_test": "TEST ONLY. Test Firm A is made up (SUMS.md section 12). Not a real firm or client. Currency TST.",
+ "trading": 1,
+ "facts": {
+  "sales": "14400000",
+  "currency": "TST",
+  "customersNow": "2000",
+  "form": "Private limited company"
+ },
+ "bets": {
+  "price": "2000",
+  "currency": "TST",
+  "unit": "unit",
+  "customers": "1800",
+  "rival": "Rahman Wholesale"
+ },
+ "sealed": {
+  "price": 1,
+  "customers": 1,
+  "rival": 1,
+  "sales": 1,
+  "customersNow": 1,
+  "form": 1
+ },
+ "chosen": [
+  "shops",
+  "kitchens"
+ ],
+ "reasons": {
+  "shops": "They told us twice that the packs go stale before they sell",
+  "kitchens": "Chefs buy every week and complain about grit"
+ },
+ "hidden": [],
+ "view": "chart",
+ "vals": {
+  "shops": {
+   "imp": 8.3,
+   "fed": 7.5
+  },
+  "kitchens": {
+   "imp": 7.4,
+   "fed": 8.6
+  },
+  "home": {
+   "imp": 5.7,
+   "fed": 4
+  }
+ },
+ "causes": {
+  "hard": "Line two sells 40% fewer units",
+  "likely": "The plan as written",
+  "bright": "Customers pay in 30 days, not 45"
+ },
+ "causesSample": false,
+ "lender": "We run short of cash from month seven, when the van and the second line arrive, and recover by month twenty-four. We ask for working capital to carry us through.",
+ "reached": 8,
+ "done": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "seen": [
+  "1.1",
+  "1.2",
+  "1.9",
+  "1.14",
+  "1.16",
+  "2.6",
+  "2.10",
+  "3.9",
+  "4.13",
+  "5.8",
+  "5.12",
+  "6.9",
+  "6.15",
+  "6.16",
+  "6.17",
+  "7.14",
+  "8.16"
+ ],
+ "guessed": {},
+ "c1": {
+  "problem": "Corner shops lose a fifth of their spice stock to staleness because suppliers only sell in sacks.",
+  "proof": {
+   "text": "Twelve of fifteen shops we visited threw out spice in the last month.",
+   "source": "did"
+  },
+  "roots": [
+   {
+    "branch": "Packs go stale",
+    "whys": [
+     "Sacks are opened and left",
+     "Suppliers sell only in sacks"
+    ],
+    "root": "No supplier sells small sealed packs to shops"
+   },
+   {
+    "branch": "Grit in the spice",
+    "whys": [
+     "Spice is ground in open yards"
+    ],
+    "root": "Grinding is not cleaned or checked"
+   }
+  ],
+  "chosen_roots": [
+   0,
+   1
+  ],
+  "solution": "We buy clean ground spice in bulk and resell it in small sealed packs, delivered weekly.",
+  "offers": [
+   {
+    "name": "Kitchen staples",
+    "type": "product"
+   },
+   {
+    "name": "Bulk spice packs",
+    "type": "product"
+   }
+  ],
+  "lead_offer": "Kitchen staples",
+  "segments": [
+   {
+    "id": "shops",
+    "name": "Corner shop owners",
+    "who": "Mirpur and Mohammadpur",
+    "uses": true,
+    "pays": true,
+    "type": "firm",
+    "size": 38000,
+    "heard": true
+   },
+   {
+    "id": "kitchens",
+    "name": "Restaurant kitchens",
+    "who": "Dhanmondi and Gulshan",
+    "uses": true,
+    "pays": true,
+    "type": "firm",
+    "size": 9000,
+    "heard": false
+   },
+   {
+    "id": "home",
+    "name": "Home cooks in flats",
+    "who": "Dhaka, ages 28 to 45",
+    "uses": true,
+    "pays": true,
+    "type": "person",
+    "size": 180000,
+    "heard": false
+   }
+  ],
+  "pains": [
+   {
+    "segment": "shops",
+    "pain": "Stock goes stale before it sells",
+    "solved": true
+   },
+   {
+    "segment": "kitchens",
+    "pain": "Grit in the spice",
+    "solved": true
+   },
+   {
+    "segment": "shops",
+    "pain": "Cash tied up in sacks",
+    "solved": false
+   }
+  ],
+  "current_alternatives": [
+   {
+    "pain": "Stock goes stale",
+    "uses": "Buy sacks and repack by hand"
+   },
+   {
+    "pain": "Grit",
+    "uses": "Sieve it in the kitchen"
+   }
+  ],
+  "features_seed": [
+   "Sealed 250 gram packs",
+   "Weekly delivery",
+   "Batch test sheet"
+  ],
+  "benefits": [
+   "Nothing thrown away",
+   "Clean spice every time",
+   "Less cash held in stock"
+  ],
+  "market_size": {
+   "fit": 50000,
+   "reach": 20000,
+   "choose": 3000,
+   "price": 2400,
+   "units_per_month": 0.25,
+   "money_per_year": 21600000
+  },
+  "market_source": {
+   "how": "counted",
+   "source": "Ward trade licence lists, 2026"
+  },
+  "jobs": [
+   "Keep the shelf full without waste",
+   "Cook without grit",
+   "Hold less cash in stock"
+  ],
+  "chosen_jobs": [
+   "Keep the shelf full without waste",
+   "Cook without grit"
+  ],
+  "importance": {
+   "shops": 8.3,
+   "kitchens": 7.4,
+   "home": 5.7
+  },
+  "dissatisfaction": {
+   "shops": 7.5,
+   "kitchens": 8.6,
+   "home": 4
+  },
+  "promise_v1": "Fresh, clean spice in packs your shop can sell before they go stale.",
+  "return_date_1": {
+   "date": "2027-01-12",
+   "what": "Show the sealed pack to five shop owners"
+  }
+ },
+ "c2": {
+  "top_needs": [
+   "Freshness",
+   "Clean product",
+   "Small order size"
+  ],
+  "features": [
+   "Sealed packs",
+   "Weekly route",
+   "Test sheet per batch",
+   "Credit for 45 days"
+  ],
+  "attributes": [
+   "Price",
+   "Freshness",
+   "Cleanliness",
+   "Order size",
+   "Delivery"
+  ],
+  "scale_words": {
+   "Price": [
+    "Dear",
+    "Fair",
+    "Cheap"
+   ],
+   "Freshness": [
+    "Stale",
+    "Fair",
+    "Fresh"
+   ],
+   "Cleanliness": [
+    "Gritty",
+    "Fair",
+    "Clean"
+   ],
+   "Order size": [
+    "Sacks only",
+    "Mixed",
+    "Any size"
+   ],
+   "Delivery": [
+    "Collect",
+    "Monthly",
+    "Weekly"
+   ]
+  },
+  "rivals": [
+   {
+    "name": "Rahman Wholesale",
+    "kind": "direct"
+   },
+   {
+    "name": "Bazaar loose spice",
+    "kind": "substitute"
+   },
+   {
+    "name": "Chain brand packs",
+    "kind": "direct"
+   }
+  ],
+  "rankings": {
+   "you": {
+    "Price": 3,
+    "Freshness": 5,
+    "Cleanliness": 5,
+    "Order size": 5,
+    "Delivery": 5
+   },
+   "Rahman Wholesale": {
+    "Price": 4,
+    "Freshness": 2,
+    "Cleanliness": 3,
+    "Order size": 1,
+    "Delivery": 2
+   },
+   "Bazaar loose spice": {
+    "Price": 5,
+    "Freshness": 2,
+    "Cleanliness": 1,
+    "Order size": 3,
+    "Delivery": 1
+   },
+   "Chain brand packs": {
+    "Price": 2,
+    "Freshness": 4,
+    "Cleanliness": 4,
+    "Order size": 3,
+    "Delivery": 3
+   }
+  },
+  "advantage": "We are the only supplier that sells shop-sized sealed packs and delivers every week.",
+  "promise_v2": "Shop-sized sealed spice, delivered weekly, so nothing goes stale on your shelf.",
+  "rival_to_try": {
+   "date": "2027-01-20",
+   "what": "Buy one order from Chain brand packs"
+  }
+ },
+ "c3": {
+  "work_split": [
+   {
+    "task": "Buying and testing",
+    "how": "do"
+   },
+   {
+    "task": "Packing",
+    "how": "share"
+   },
+   {
+    "task": "Delivery",
+    "how": "do"
+   },
+   {
+    "task": "Accounts",
+    "how": "hand"
+   }
+  ],
+  "people_map": [
+   {
+    "name": "Grinding mill",
+    "role": "Supplier",
+    "ring": 1
+   },
+   {
+    "name": "Pack printer",
+    "role": "Supplier",
+    "ring": 2
+   },
+   {
+    "name": "Shop owners association",
+    "role": "Door opener",
+    "ring": 2
+   },
+   {
+    "name": "Bank",
+    "role": "Lender",
+    "ring": 3
+   }
+  ],
+  "resources": [
+   {
+    "who": "Grinding mill",
+    "brings": "Clean ground spice at bulk price"
+   },
+   {
+    "who": "Shop owners association",
+    "brings": "Introductions to 400 shops"
+   }
+  ],
+  "exchange": [
+   {
+    "who": "Grinding mill",
+    "get": "Steady bulk price",
+    "give": "A fixed monthly order"
+   }
+  ],
+  "chains": [
+   {
+    "segment": "shops",
+    "steps": [
+     "Mill",
+     "Our packing room",
+     "Our van",
+     "Shop"
+    ]
+   },
+   {
+    "segment": "kitchens",
+    "steps": [
+     "Mill",
+     "Our packing room",
+     "Kitchen"
+    ]
+   }
+  ],
+  "launch_partners": [
+   "Grinding mill",
+   "Shop owners association"
+  ],
+  "launch_chains": [
+   0
+  ],
+  "backup_plan": "If the mill fails a batch test we buy from the second mill on our list at five percent more.",
+  "partner_reason": "The mill sets our quality and the association sets our pace of sales.",
+  "first_call": {
+   "date": "2027-01-08",
+   "what": "Call the association secretary"
+  }
+ },
+ "c4": {
+  "model_fit": {
+   "q1": "Pays on account",
+   "q2": "Buys weekly",
+   "q3": "Wants small orders",
+   "q4": "Values delivery"
+  },
+  "models_kept": [
+   "Unit sales",
+   "Subscription"
+  ],
+  "model_notes": {
+   "Unit sales": "Per pack, on 45 days credit",
+   "Subscription": "A weekly box for kitchens"
+  },
+  "model_mix": [
+   {
+    "model": "Unit sales",
+    "share": 0.8,
+    "payer": "Shop owners"
+   },
+   {
+    "model": "Subscription",
+    "share": 0.2,
+    "payer": "Restaurant kitchens"
+   }
+  ],
+  "own_purchase": "A rep came to the shop twice, left a sample, and I ordered on the third visit.",
+  "top_ideas": [
+   "Sample packs at association meetings",
+   "Shelf stickers"
+  ],
+  "middle_ideas": [
+   "Batch test sheet shown on visit"
+  ],
+  "bottom_ideas": [
+   "First order on 45 days credit"
+  ],
+  "activities": [
+   {
+    "name": "Shop visits",
+    "hours": 50,
+    "stage": "bottom"
+   },
+   {
+    "name": "Association meetings",
+    "hours": 30,
+    "stage": "top"
+   },
+   {
+    "name": "Follow-up calls",
+    "hours": 20,
+    "stage": "middle"
+   }
+  ],
+  "visitors": 20000,
+  "lead_rate": 0.05,
+  "close_rate": 0.2,
+  "marketing_spend": 150000,
+  "cac": 750,
+  "founder_sales_hours": 40,
+  "funnel_fix": "close_rate",
+  "funnel_reason": "Shops ask but wait to see a second order arrive on time.",
+  "idea_this_week": {
+   "date": "2027-01-15",
+   "what": "Leave sample packs at ten shops"
+  }
+ },
+ "c5": {
+  "price_position": 0.6,
+  "price_tactics": [
+   "Bundle price",
+   "Early payment discount"
+  ],
+  "price_rule": "Never below the bazaar price plus the cost of what the shop throws away.",
+  "unit": "pack",
+  "unit_cost_rough": 1800,
+  "price_trial": 2300,
+  "rival_prices": [
+   {
+    "rival": "Rahman Wholesale",
+    "listed": 2600,
+    "after": 2450
+   },
+   {
+    "rival": "Chain brand packs",
+    "listed": 2500,
+    "after": 2350
+   },
+   {
+    "rival": "Bazaar loose spice",
+    "listed": 2300,
+    "after": null
+   }
+  ],
+  "price_range": {
+   "lowest": 1770,
+   "optimal": 2180,
+   "indifference": 2266.6666666666665,
+   "highest": 2620,
+   "n": 38,
+   "state": "faint",
+   "band_pts": 0.22031315792328596
+  },
+  "price_replies": [
+   [
+    1300,
+    1700,
+    2200,
+    2600
+   ],
+   [
+    1360,
+    1770,
+    2280,
+    2690
+   ],
+   [
+    1420,
+    1840,
+    2360,
+    2780
+   ],
+   [
+    1480,
+    1910,
+    2440,
+    2870
+   ],
+   [
+    1540,
+    1980,
+    2520,
+    2960
+   ],
+   [
+    1600,
+    2050,
+    2600,
+    3050
+   ],
+   [
+    1660,
+    2120,
+    2680,
+    3140
+   ],
+   [
+    1720,
+    2190,
+    2200,
+    3230
+   ],
+   [
+    1780,
+    2260,
+    2280,
+    3320
+   ],
+   [
+    1300,
+    2330,
+    2360,
+    3410
+   ],
+   [
+    1360,
+    2400,
+    2440,
+    3500
+   ],
+   [
+    1420,
+    1700,
+    2520,
+    3590
+   ],
+   [
+    1480,
+    1770,
+    2600,
+    3680
+   ],
+   [
+    1540,
+    1840,
+    2680,
+    2600
+   ],
+   [
+    1600,
+    1910,
+    2200,
+    2690
+   ],
+   [
+    1660,
+    1980,
+    2280,
+    2780
+   ],
+   [
+    1720,
+    2050,
+    2360,
+    2870
+   ],
+   [
+    1780,
+    2120,
+    2440,
+    2960
+   ],
+   [
+    1300,
+    2190,
+    2520,
+    3050
+   ],
+   [
+    1360,
+    2260,
+    2600,
+    3140
+   ],
+   [
+    1420,
+    2330,
+    2680,
+    3230
+   ],
+   [
+    1480,
+    2400,
+    2200,
+    3320
+   ],
+   [
+    1540,
+    1700,
+    2280,
+    3410
+   ],
+   [
+    1600,
+    1770,
+    2360,
+    3500
+   ],
+   [
+    1660,
+    1840,
+    2440,
+    3590
+   ],
+   [
+    1720,
+    1910,
+    2520,
+    3680
+   ],
+   [
+    1780,
+    1980,
+    2600,
+    2600
+   ],
+   [
+    1300,
+    2050,
+    2680,
+    2690
+   ],
+   [
+    1360,
+    2120,
+    2200,
+    2780
+   ],
+   [
+    1420,
+    2190,
+    2280,
+    2870
+   ],
+   [
+    1480,
+    2260,
+    2360,
+    2960
+   ],
+   [
+    1540,
+    2330,
+    2440,
+    3050
+   ],
+   [
+    1600,
+    2400,
+    2520,
+    3140
+   ],
+   [
+    1660,
+    1700,
+    2600,
+    3230
+   ],
+   [
+    1720,
+    1770,
+    2680,
+    3320
+   ],
+   [
+    1780,
+    1840,
+    2200,
+    3410
+   ],
+   [
+    1300,
+    1910,
+    2280,
+    3500
+   ],
+   [
+    1360,
+    1980,
+    2360,
+    3590
+   ],
+   [
+    1420,
+    2050,
+    2440,
+    3680
+   ],
+   [
+    1480,
+    2120,
+    2520,
+    2600
+   ],
+   [
+    2000,
+    1500,
+    2600,
+    3100
+   ],
+   [
+    null,
+    1800,
+    2500,
+    3000
+   ]
+  ],
+  "price": 2400,
+  "units_per_bet_unit": 1,
+  "orders_per_month": 0.25,
+  "months_kept": 12,
+  "ltv": 1800,
+  "keep_idea": {
+   "date": "2027-02-01",
+   "what": "Call every shop on its sixth order"
+  },
+  "ltv_cac": {
+   "ratio": 2.4,
+   "band": "between 1 and 3",
+   "payback_months": 5
+  },
+  "viability_case": "Each shop is worth more than twice what it costs to win, and pays back in five months.",
+  "viability_risk": "The mill price rises faster than we can raise ours.",
+  "ratio_keep": "Win shops through the association, where a new shop costs less.",
+  "return_date_5": {
+   "date": "2027-02-10",
+   "what": "Test 2,400 with twenty new shops"
+  }
+ },
+ "c6": {
+  "bet_cash_line": [
+   400000,
+   340000,
+   280000,
+   220000,
+   160000,
+   100000,
+   40000,
+   -20000,
+   -80000,
+   -140000,
+   0,
+   140000,
+   280000,
+   420000,
+   560000,
+   700000,
+   840000,
+   980000,
+   1120000,
+   1260000,
+   1400000,
+   1540000,
+   1680000,
+   1820000,
+   1960000,
+   2100000,
+   2240000,
+   2380000,
+   2520000,
+   2660000,
+   2800000,
+   2940000,
+   3080000,
+   3220000,
+   3360000,
+   3500000
+  ],
+  "number_mode": "books",
+  "business_kind": "Buy and resell",
+  "scenario_drivers": {
+   "hard": {
+    "driver": "units_line",
+    "line": 1,
+    "factor": 0.6
+   },
+   "bright": {
+    "driver": "customer_days",
+    "value": 30
+   }
+  },
+  "start_month": 1,
+  "first_sale_month": 1,
+  "forecast_lines": [
+   {
+    "name": "Kitchen staples",
+    "start_month": 1
+   },
+   {
+    "name": "Bulk spice packs",
+    "start_month": 7
+   }
+  ],
+  "unit_costs": {
+   "Kitchen staples": [
+    1800,
+    1800,
+    1850
+   ],
+   "Bulk spice packs": [
+    2100,
+    2100,
+    2100
+   ]
+  },
+  "direct_fixed_costs": 20000,
+  "return_rate": 0,
+  "units": {
+   "Kitchen staples": [
+    6000,
+    7200,
+    8400
+   ],
+   "Bulk spice packs": [
+    1200,
+    3600,
+    4800
+   ]
+  },
+  "prices": {
+   "Kitchen staples": [
+    2400,
+    2400,
+    2500
+   ],
+   "Bulk spice packs": [
+    3000,
+    3000,
+    3000
+   ]
+  },
+  "payroll": [
+   {
+    "role": "existing staff",
+    "start": 1,
+    "yearly": 600000
+   },
+   {
+    "role": "founder pay",
+    "start": 1,
+    "yearly": 720000
+   },
+   {
+    "role": "sales lead",
+    "start": 6,
+    "yearly": 480000
+   }
+  ],
+  "founders": [
+   {
+    "name": "Founder One",
+    "background": "Ran a grocery wholesale route for eight years."
+   },
+   {
+    "name": "Founder Two",
+    "background": "Food scientist; set up batch testing at a mill."
+   }
+  ],
+  "overheads": [
+   {
+    "item": "rent",
+    "every": "month",
+    "amount": 40000
+   },
+   {
+    "item": "insurance",
+    "every": "year",
+    "amount": 60000
+   },
+   {
+    "item": "marketing (sum of 4.11 groups)",
+    "every": "month",
+    "amount": 150000
+   }
+  ],
+  "tax_rate": 0.25,
+  "tax_pay_lag": 6,
+  "min_turnover_tax": 0,
+  "funding": {
+   "loans": [
+    {
+     "name": "existing bank loan",
+     "amount": 800000,
+     "month": 0,
+     "basis": "reducing",
+     "rate": 0.1,
+     "term": 20
+    },
+    {
+     "name": "van loan",
+     "amount": 1500000,
+     "month": 7,
+     "basis": "reducing",
+     "rate": 0.12,
+     "term": 36
+    },
+    {
+     "name": "profit-rate finance",
+     "amount": 600000,
+     "month": 3,
+     "basis": "flat",
+     "rate": 0.09,
+     "term": 24
+    },
+    {
+     "name": "family money",
+     "amount": 300000,
+     "month": 2,
+     "basis": "lump",
+     "rate": 0,
+     "repay_month": 30
+    }
+   ],
+   "equity_in": [
+    {
+     "source": "founder cash",
+     "month": 1,
+     "amount": 200000
+    }
+   ]
+  },
+  "payment_days": {
+   "customer_credit_share": 0.5,
+   "customer_days": 45,
+   "supplier_credit_share": 0.8,
+   "supplier_days": 30
+  },
+  "equipment": [
+   {
+    "item": "van",
+    "cost": 1800000,
+    "month": 7,
+    "life": 60
+   }
+  ],
+  "stock_share": {
+   "share": 0.9,
+   "months": 1.5
+  },
+  "owner_drawings": [
+   240000,
+   240000,
+   240000
+  ],
+  "intangibles": [
+   {
+    "item": "software",
+    "cost": 120000,
+    "month": 1,
+    "life": 36
+   }
+  ],
+  "opening_balance": {
+   "cash": 400000,
+   "receivables": 900000,
+   "stock": 1200000,
+   "payables": 700000,
+   "loans": 800000,
+   "fixed_assets_net": 500000,
+   "fa_remaining_life": 25,
+   "losses_bf": 0,
+   "retained_earnings": 600000
+  },
+  "graph_notes": "We make a profit from month seven and run out of cash the same month.",
+  "break_even": {
+   "hard": 13,
+   "likely": 7,
+   "bright": 7
+  },
+  "least_trusted_number": "Line two units in year one; we will check them against the first ten kitchen orders."
+ },
+ "c7": {
+  "who_notices": [
+   "Shop owners",
+   "The grinding mill",
+   "Our two staff"
+  ],
+  "system": "Spice reaches small shops in open sacks, so waste and grit are built into how it is sold.",
+  "system_resources": [
+   "Bulk spice",
+   "Shop credit"
+  ],
+  "system_roles": [
+   {
+    "who": "Mill",
+    "role": "Grinds"
+   },
+   {
+    "who": "Wholesaler",
+    "role": "Sells sacks"
+   },
+   {
+    "who": "Shop",
+    "role": "Repacks"
+   }
+  ],
+  "system_ties": [
+   {
+    "from": "Wholesaler",
+    "to": "Shop",
+    "tie": "Credit"
+   }
+  ],
+  "system_rules": [
+   "Sacks are the only unit sold"
+  ],
+  "system_results": [
+   "Waste in shops",
+   "Grit in kitchens"
+  ],
+  "leverage": "The unit of sale.",
+  "system_after": "Shops buy what they can sell in a week, so less is thrown away.",
+  "impact_claim": "We cut the spice small shops throw away by half.",
+  "mission": "Clean spice that reaches the plate, not the bin.",
+  "vision": "Every small shop in Dhaka sells fresh spice by the pack.",
+  "beneficiaries": [
+   {
+    "who": "Shop owners",
+    "effect": "gains"
+   },
+   {
+    "who": "Loose spice sellers",
+    "effect": "might lose"
+   }
+  ],
+  "un_goals": [
+   {
+    "number": 12,
+    "name": "Responsible consumption and production"
+   },
+   {
+    "number": 3,
+    "name": "Good health and well-being"
+   }
+  ],
+  "un_evidence": "Waste per shop weighed monthly across forty shops.",
+  "theory": {
+   "activities": "Sell sealed shop-sized packs",
+   "outputs": "Packs on 400 shelves",
+   "outcomes": "Less stock thrown away",
+   "impact": "Lower food waste and cleaner food"
+  },
+  "outcomes": [
+   {
+    "text": "Shops throw away less",
+    "when": "soon"
+   },
+   {
+    "text": "Shops stock more lines",
+    "when": "later"
+   },
+   {
+    "text": "Sacks leave small shops",
+    "when": "one day"
+   }
+  ],
+  "indicators": [
+   {
+    "outcome": "Shops throw away less",
+    "measure": "Kilos thrown away per shop per month",
+    "now": 3.2,
+    "year3": 1.4
+   }
+  ],
+  "first_count": {
+   "date": "2027-01-30",
+   "what": "Weigh waste in ten shops"
+  }
+ },
+ "c8": {
+  "bet_headline": "Four hundred shops stop throwing spice away",
+  "outside_forces": [
+   "Food safety rules",
+   "Fuel prices"
+  ],
+  "futures": [
+   {
+    "name": "Strict and cheap",
+    "story": "Rules favour sealed packs"
+   },
+   {
+    "name": "Strict and dear",
+    "story": "Delivery costs rise"
+   },
+   {
+    "name": "Loose and cheap",
+    "story": "Sacks stay normal"
+   },
+   {
+    "name": "Loose and dear",
+    "story": "Hardest year"
+   }
+  ],
+  "far_goal": "One thousand shops on a weekly route by 2030.",
+  "values": [
+   "Test every batch",
+   "Pay suppliers on time",
+   "Tell shops the truth about delays"
+  ],
+  "kpis": [
+   {
+    "name": "Shops on route",
+    "now": 2000,
+    "target": 4000
+   },
+   {
+    "name": "Cost to win a shop",
+    "now": 750,
+    "target": 600
+   },
+   {
+    "name": "Worth to cost",
+    "now": 2.4,
+    "target": 3
+   },
+   {
+    "name": "Break-even month",
+    "now": 7,
+    "target": 7
+   },
+   {
+    "name": "Waste per shop",
+    "now": 3.2,
+    "target": 1.4
+   }
+  ],
+  "milestones": [
+   {
+    "text": "Second line launched",
+    "month": 7
+   },
+   {
+    "text": "Van on the road",
+    "month": 7
+   },
+   {
+    "text": "Cash positive again",
+    "month": 24
+   },
+   {
+    "text": "Family money repaid",
+    "month": 30
+   },
+   {
+    "text": "Third mill approved",
+    "month": 30
+   },
+   {
+    "text": "Four thousand shops",
+    "month": 36
+   }
+  ],
+  "focus_1": "Fill the second line",
+  "plan_start": "2027-01",
+  "okr_1": {
+   "objective": "Launch the second line without running out of cash",
+   "results": [
+    "1,200 packs sold",
+    "Cash never below minus 800,000"
+   ]
+  },
+  "work_1": [
+   "Van loan signed",
+   "Kitchen route mapped"
+  ],
+  "focus_2": "Grow the kitchen route",
+  "okr_2": {
+   "objective": "Make kitchens a third of sales",
+   "results": [
+    "3,600 line two packs",
+    "Cash positive by month 24"
+   ]
+  },
+  "work_2": [
+   "Hire a second driver"
+  ],
+  "focus_3": "Run without the founders on the route",
+  "okr_3": {
+   "objective": "A route that runs itself",
+   "results": [
+    "Sales lead owns the route",
+    "4,800 line two packs"
+   ]
+  },
+  "work_3": [
+   "Write the route handbook"
+  ],
+  "risks": [
+   {
+    "risk": "Mill price rises",
+    "likely": 3,
+    "harm": 4,
+    "answer": "Second mill on the list"
+   },
+   {
+    "risk": "Cash short from month 7",
+    "likely": 4,
+    "harm": 4,
+    "answer": "Working capital line agreed before month 6"
+   }
+  ],
+  "dream_team": [
+   {
+    "role": "Sales lead",
+    "when": "Month 6"
+   },
+   {
+    "role": "Second driver",
+    "when": "Year 2"
+   }
+  ],
+  "plan_version": "v1.0",
+  "growth_paragraph": "We grow by adding a kitchen line in month seven and a second driver in year two, funded by a van loan and our own profit.",
+  "return_dates": [
+   {
+    "date": "2027-01-08",
+    "what": "Call the association secretary"
+   },
+   {
+    "date": "2027-01-12",
+    "what": "Show the pack to five shops"
+   }
+  ]
+ },
+ "fin": {
+  "summary": {
+   "s4": "Corner shops lose a fifth of their spice stock to staleness because suppliers only sell in sacks. Twelve of fifteen shops we visited threw out spice in the last month.",
+   "s5": "Shop-sized sealed spice, delivered weekly, so nothing goes stale on your shelf. We are the only supplier that sells shop-sized sealed packs and delivers every week."
+  },
+  "tagline": "We sell clean spice in small sealed packs, so corner shops stop throwing stock away.",
+  "venture_status": [
+   {
+    "fact": "Entity type",
+    "value": "Private limited company"
+   },
+   {
+    "fact": "Stage",
+    "value": "Selling"
+   },
+   {
+    "fact": "Year founded",
+    "value": "2023"
+   },
+   {
+    "fact": "Staff",
+    "value": "3"
+   }
+  ],
+  "asks": {
+   "items": [
+    "Investment",
+    "Client introductions"
+   ],
+   "use": "Working capital to carry us from month seven to month twenty-four.",
+   "amount": 150000000
+  },
+  "contact_details": {
+   "name": "Test Firm A",
+   "address": "Dhaka",
+   "email": "hello@example.com",
+   "website": "example.com",
+   "social": []
+  }
+ }
+}
